@@ -13,7 +13,9 @@
 #   $env:LOOTLOG_SIGN_PARAMS = '/f cert.pfx /p <password> /fd sha256 /tr http://timestamp.digicert.com /td sha256'
 #   or, for a cloud certificate, a signtool-style command with {{file}}:  $env:LOOTLOG_SIGN_TEMPLATE = '...'
 #
-# Your data (settings, chest counts, match history) lives in %APPDATA%\FortniteHelper and is never touched.
+# Your data (settings, crosshairs, Sprite collection) lives in %APPDATA%\FortniteHelper and is never touched.
+# The Sprite list + pictures ship inside the app (data\), and the app also picks up newer ones from GitHub:
+# run  python tools\update_sprites.py  and push data\ to main.
 param([switch]$NoInstall, [switch]$Publish, [switch]$SkipBuild)
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot

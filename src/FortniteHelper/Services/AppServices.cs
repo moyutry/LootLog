@@ -5,7 +5,7 @@ using FortniteHelper.Overlays;
 
 namespace FortniteHelper.Services;
 
-/// <summary>Everything the app needs, created once at startup. Small on purpose: the crosshair and what decides when it shows.</summary>
+/// <summary>Everything the app needs, created once at startup: the crosshair (and what decides when it shows) and the Sprite tracker.</summary>
 public static class AppServices
 {
     public static SettingsService SettingsService { get; private set; } = null!;
@@ -15,6 +15,7 @@ public static class AppServices
     public static HotkeyService Hotkeys { get; private set; } = null!;
     public static OverlayManager Overlays { get; private set; } = null!;
     public static UpdateService Updates { get; private set; } = null!;
+    public static SpriteService Sprites { get; private set; } = null!;
 
     /// <summary>Snapshot mode (--snap): no overlays, no input, no autostart changes.</summary>
     public static bool Headless { get; set; }
@@ -29,6 +30,7 @@ public static class AppServices
         Hotkeys = new HotkeyService(SettingsService, Game, Input, ui);
         if (!Headless) Overlays = new OverlayManager(SettingsService, Game, Input, ui);
         Updates = new UpdateService(Game, ui);
+        Sprites = new SpriteService(ui);
 
         Hotkeys.ToggleCrosshair += ToggleCrosshair;
         Settings.General.PropertyChanged += (_, e) =>
@@ -42,6 +44,7 @@ public static class AppServices
 
         if (!Headless) Game.Start();
         Updates.Start();
+        if (!Headless) Sprites.Start();
     }
 
     /// <summary>Listen to keys / mouse buttons only when a hotkey or "hide while aiming" needs them.</summary>
@@ -63,6 +66,7 @@ public static class AppServices
     {
         try
         {
+            Sprites.Shutdown();
             SettingsService.SaveNow();
             Overlays?.CloseAll();
             Input.Dispose();

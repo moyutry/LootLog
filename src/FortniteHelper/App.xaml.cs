@@ -53,7 +53,7 @@ public partial class App : Application
             new Thread(() =>
             {
                 while (_showEvent.WaitOne())
-                    Dispatcher.BeginInvoke(ShowMainWindow);
+                    Dispatcher.BeginInvoke(() => ShowMainWindow());
             }) { IsBackground = true, Name = "ShowSignal" }.Start();
         }
 
@@ -78,53 +78,71 @@ public partial class App : Application
         {
             System.IO.Directory.CreateDirectory(folder);
             _main = new MainWindow { WindowStartupLocation = WindowStartupLocation.Manual, Left = -5000, Top = 0, ShowActivated = false };
+            _main.ShowPage("sprites");
             _main.Show();
             await Task.Delay(2500);
+            foreach (var view in new[] { "season", "calendar", "all" })
+            {
+                _main.Sprites.ShowView(view);
+                await Task.Delay(1200);
+                SaveSnapshot(_main, System.IO.Path.Combine(folder, $"sprites-{view}.png"));
+            }
+            _main.Sprites.ShowView("season");
+            await Task.Delay(800);
+            _main.Sprites.ScrollToSection("COMING BACK");
+            await Task.Delay(800);
+            SaveSnapshot(_main, System.IO.Path.Combine(folder, "sprites-coming.png"));
+            _main.ShowPage("crosshair");
+            await Task.Delay(1500);
             SaveSnapshot(_main, System.IO.Path.Combine(folder, "crosshair.png"));
-            Log.Info("Snapshot saved to " + folder);
+            Log.Info("Snapshots saved to " + folder);
         }
         catch (Exception ex) { Log.Error("Snapshot", ex); }
         finally { Quit(); }
     }
 
-    /// <summary>The picture shown while LootLog-Setup.exe installs: a crosshair and the name.</summary>
+    /// <summary>The picture shown while LootLog-Setup.exe installs: three of the season's Sprites and the name.</summary>
     void RenderSplash(string file)
     {
         const int W = 560, H = 320;
         var display = (FontFamily)FindResource("DisplayFont");
         var ui = (FontFamily)FindResource("UiFont");
         var root = new Grid { Width = W, Height = H };
-        root.Children.Add(new Border { Background = new LinearGradientBrush(Color.FromRgb(0x2E, 0x24, 0x70), Color.FromRgb(0x10, 0x13, 0x36), 45) });
+        root.Children.Add(new Border { Background = new LinearGradientBrush(Color.FromRgb(0x3A, 0x1F, 0x86), Color.FromRgb(0x10, 0x13, 0x36), 45) });
         root.Children.Add(new Ellipse
         {
-            Width = 320, Height = 320, Margin = new Thickness(20, -30, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
-            Fill = new RadialGradientBrush(Color.FromArgb(0x60, 0x2C, 0xE6, 0xFF), Color.FromArgb(0, 0x2C, 0xE6, 0xFF)),
+            Width = 340, Height = 340, Margin = new Thickness(-10, -40, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
+            Fill = new RadialGradientBrush(Color.FromArgb(0x70, 0xFF, 0xD2, 0x3F), Color.FromArgb(0, 0xFF, 0xD2, 0x3F)),
         });
 
-        // A big crosshair: four lines with a gap, an outline, a centre dot.
-        var mark = new Canvas { Width = 130, Height = 130 };
-        var green = new SolidColorBrush(Color.FromRgb(0x3D, 0xFF, 0x7A));
-        void Bar(double x, double y, double w, double h)
+        // Three Sprites, the biggest in front
+        var art = new Canvas { Width = 230, Height = 200 };
+        void Sprite(string id, double x, double y, double size, double angle)
         {
-            var outline = new Rectangle { Width = w + 6, Height = h + 6, Fill = new SolidColorBrush(Color.FromArgb(200, 0, 0, 0)), RadiusX = 2, RadiusY = 2 };
-            Canvas.SetLeft(outline, x - 3); Canvas.SetTop(outline, y - 3);
-            var bar = new Rectangle { Width = w, Height = h, Fill = green };
-            Canvas.SetLeft(bar, x); Canvas.SetTop(bar, y);
-            mark.Children.Add(outline);
-            mark.Children.Add(bar);
+            var img = new Image
+            {
+                Source = Views.Pages.SpriteArt.Get(id), Width = size, Height = size,
+                RenderTransformOrigin = new Point(0.5, 0.5), RenderTransform = new RotateTransform(angle),
+                Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 16, ShadowDepth = 4, Opacity = 0.5 },
+            };
+            RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+            Canvas.SetLeft(img, x); Canvas.SetTop(img, y);
+            art.Children.Add(img);
         }
-        Bar(59, 8, 12, 36); Bar(59, 86, 12, 36); Bar(8, 59, 36, 12); Bar(86, 59, 36, 12); Bar(60, 60, 10, 10);
+        Sprite("burdee", 120, 20, 110, 8);
+        Sprite("nox", -6, 30, 110, -8);
+        Sprite("infinity", 40, 34, 160, 0);
 
-        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 0, 30) };
-        row.Children.Add(mark);
-        var words = new StackPanel { Margin = new Thickness(26, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 0, 34) };
+        row.Children.Add(art);
+        var words = new StackPanel { Margin = new Thickness(22, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
         words.Children.Add(new TextBlock { Text = "LOOT", FontFamily = display, FontSize = 64, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, -22) });
         words.Children.Add(new TextBlock { Text = "LOG", FontFamily = display, FontSize = 64, Foreground = (Brush)FindResource("Yellow") });
         row.Children.Add(words);
         root.Children.Add(row);
         root.Children.Add(new TextBlock
         {
-            Text = "Custom crosshair for Fortnite  ·  installing...", FontFamily = ui, FontSize = 15,
+            Text = "Sprites & crosshair for Fortnite  ·  installing...", FontFamily = ui, FontSize = 15,
             Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)),
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 34),
         });
@@ -157,8 +175,13 @@ public partial class App : Application
         e.Handled = true; // keep the app (and the crosshair) alive
     }
 
-    public void ShowMainWindow()
+    public void ShowMainWindow() => ShowMainWindow(null);
+
+    /// <summary>Opens (or brings back) the window, optionally on a page ("sprites" / "crosshair").</summary>
+    public void ShowMainWindow(string? page)
     {
+        if (page is not null) AppServices.Settings.Sprites.Page = page;
+        if (_main is not null && page is not null) _main.ShowPage(page);
         if (_main is null)
         {
             _main = new MainWindow();
@@ -190,18 +213,15 @@ public partial class App : Application
         {
             g.SeenTrayTip = true;
             AppServices.SettingsService.QueueSave();
-            _tray?.Balloon("Still running in the background", "Your crosshair shows up when you're in a match. Right-click the tray icon to quit.");
+            _tray?.Balloon("Still running in the background", "Your crosshair shows up in matches, and you'll hear when new Sprites drop. Right-click the tray icon to quit.");
         }
     }
 
     public bool IsQuitting { get; private set; }
     public bool MainWindowOpen => _main is { IsVisible: true };
 
-    /// <summary>A tray notification (if the player allows them).</summary>
-    public void Notify(string title, string text)
-    {
-        if (AppServices.Settings.General.ShowTrayTips) _tray?.Balloon(title, text);
-    }
+    /// <summary>A tray notification (if the player allows them; <paramref name="always"/> = it has its own switch).</summary>
+    public void Notify(string title, string text, bool always = false) => _tray?.Balloon(title, text, always);
 
     public void Quit()
     {

@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:c="clr-namespace:FortniteHelper.Views.Controls"
         xmlns:p="clr-namespace:FortniteHelper.Views.Pages"
-        Title="LootLog" Width="1200" Height="860" MinWidth="1040" MinHeight="720"
+        Title="LootLog" Width="1240" Height="880" MinWidth="1060" MinHeight="740"
         WindowStartupLocation="CenterScreen" Background="{StaticResource Bg0}" Foreground="{StaticResource Text}"
         WindowStyle="None" ResizeMode="CanResize" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
         Icon="pack://application:,,,/Assets/AppIcon.ico" FontFamily="{StaticResource UiFont}" FontSize="13.5">
@@ -38,29 +38,55 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!-- Header: logo, live status, window buttons -->
+            <!-- Header: logo, page tabs, live status, settings, window buttons -->
             <Grid Margin="30,0,10,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/Assets/AppIcon.png" Width="42" Height="42" />
+                    <Image Source="pack://application:,,,/Assets/AppIcon.png" Width="44" Height="44" />
                     <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="LOOTLOG" Style="{StaticResource Display}" FontSize="26" />
-                        <TextBlock Text="Custom crosshair for Fortnite" Style="{StaticResource Muted}" FontSize="12" Margin="1,-4,0,0" />
+                        <TextBlock Style="{StaticResource Display}" FontSize="27">
+                            <Run Text="LOOT" /><Run Text="LOG" Foreground="{StaticResource GoldGradient}" />
+                        </TextBlock>
+                        <TextBlock Text="Sprites &amp; crosshair for Fortnite" Style="{StaticResource Muted}" FontSize="12" Margin="1,-4,0,0" />
                     </StackPanel>
                 </StackPanel>
 
-                <Border Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="18" Padding="16,8" Background="#1AFFFFFF" BorderBrush="#14FFFFFF" BorderThickness="1">
+                <!-- Page tabs -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="44,4,0,0">
+                    <RadioButton x:Name="TabSprites" Style="{StaticResource TabButton}" GroupName="Page" Tag="sprites" Checked="Tab_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Icon Data="{StaticResource IconSparkle}" Width="17" Height="17" Margin="0,0,9,1" StrokeThickness="2.2" Foreground="#FFD23F" />
+                            <TextBlock Text="SPRITES" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="TabCrosshair" Style="{StaticResource TabButton}" GroupName="Page" Tag="crosshair" Checked="Tab_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Icon Data="{StaticResource IconCrosshair}" Width="17" Height="17" Margin="0,0,9,1" StrokeThickness="2.2" Foreground="#2CE6FF" />
+                            <TextBlock Text="CROSSHAIR" />
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+
+                <Border Grid.Column="3" VerticalAlignment="Center" CornerRadius="18" Padding="14,8" Margin="0,0,10,0" Background="#1AFFFFFF" BorderBrush="#14FFFFFF" BorderThickness="1">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse x:Name="StatusDot" Width="10" Height="10" VerticalAlignment="Center" Fill="{StaticResource TextMuted}" />
-                        <TextBlock x:Name="StatusText" Margin="10,0,0,0" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" />
+                        <TextBlock x:Name="StatusText" Margin="10,0,0,0" FontWeight="SemiBold" FontSize="12.5" VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,10,0,0">
+                <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,10,0,0">
+                    <Grid>
+                        <Button x:Name="SettingsBtn" Style="{StaticResource CaptionBtn}" WindowChrome.IsHitTestVisibleInChrome="True" Click="Settings_Click" ToolTip="Settings">
+                            <c:Icon Data="{StaticResource IconSettings}" Width="17" Height="17" />
+                        </Button>
+                        <Ellipse x:Name="UpdateDot" Width="8" Height="8" Fill="#FFD23F" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0" IsHitTestVisible="False" Visibility="Collapsed" />
+                    </Grid>
                     <Button Style="{StaticResource CaptionBtn}" WindowChrome.IsHitTestVisibleInChrome="True" Click="Min_Click" ToolTip="Minimize">
                         <c:Icon Data="{StaticResource IconMinimize}" Width="16" Height="16" />
                     </Button>
@@ -71,9 +97,37 @@
                         <c:Icon Data="{StaticResource IconClose}" Width="16" Height="16" />
                     </Button>
                 </StackPanel>
+
+                <!-- Settings -->
+                <Popup x:Name="SettingsPopup" Grid.Column="4" PlacementTarget="{Binding ElementName=SettingsBtn}" Placement="Bottom" HorizontalOffset="-300"
+                       AllowsTransparency="True" StaysOpen="False" PopupAnimation="Fade">
+                    <Border x:Name="SettingsCard" Width="356" Margin="0,4,16,16" Padding="20,16,20,18" CornerRadius="16" Background="#FA171C4D" BorderBrush="#33FFFFFF" BorderThickness="1">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="24" ShadowDepth="5" Opacity="0.6" />
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="SETTINGS" Style="{StaticResource CardTitle}" />
+                            <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding General.StartWithWindows}" Content="Start with Windows" />
+                            <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding Sprites.DropAlerts}" Content="Tell me when new Sprites drop"
+                                      ToolTip="A small Windows notification when Sprites come into the game" />
+                            <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding General.HideOverlaysFromCapture}" Content="Hide crosshair from recordings"
+                                      ToolTip="Off = viewers see your crosshair on stream" />
+                            <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding General.CloseToTray}" Content="Close button keeps LootLog in the tray" />
+                            <Border Height="1" Background="#1AFFFFFF" Margin="0,8,0,12" />
+                            <TextBlock x:Name="UpdateText" Style="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" />
+                            <Button x:Name="UpdateBtn" HorizontalAlignment="Left" Margin="0,10,0,0" Click="Update_Click" Content="Check for updates" />
+                            <Border Height="1" Background="#1AFFFFFF" Margin="0,14,0,10" />
+                            <TextBlock Style="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" LineHeight="16">
+                                <Run x:Name="VersionRun" /><LineBreak />
+                                Sprite data: spritetrading.com · Sprite art © Epic Games.<LineBreak />
+                                LootLog is a fan-made tool, not made or endorsed by Epic Games.
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </Popup>
             </Grid>
 
-            <p:CrosshairPage x:Name="Page" Grid.Row="1" />
+            <Grid x:Name="PageHost" Grid.Row="1" />
         </Grid>
 
         <!-- Toast -->

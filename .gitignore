@@ -7,3 +7,5 @@ dist/
 code.py
 # private outreach notes
 marketing/creator-kit.html
+
+data/.cache/

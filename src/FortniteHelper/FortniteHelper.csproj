@@ -14,8 +14,8 @@
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>LootLog</Product>
-    <AssemblyTitle>LootLog - custom crosshair for Fortnite</AssemblyTitle>
-    <Version>4.0.0</Version>
+    <AssemblyTitle>LootLog - Sprite tracker and crosshair for Fortnite</AssemblyTitle>
+    <Version>5.0.0</Version>
     <StartupObject>FortniteHelper.Program</StartupObject>
     <Company>LootLog</Company>
     <Copyright>LootLog contributors</Copyright>
@@ -34,6 +34,11 @@
     <Resource Include="Assets\Fonts\Anton-Regular.ttf" />
     <Resource Include="Assets\AppIcon.png" />
     <Resource Include="Assets\AppIcon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Sprite list, release calendar and art (made by tools/update_sprites.py). Newer data also comes from GitHub at run time. -->
+    <Content Include="..\..\data\sprites.json" Link="Sprites\sprites.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\data\img\*.png" Link="Sprites\img\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Velopack" Version="1.2.161" />

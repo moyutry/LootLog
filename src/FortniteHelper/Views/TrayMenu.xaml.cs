@@ -25,6 +25,18 @@ public partial class TrayMenu : Window
     {
         Status.Text = AppServices.Game.StatusText;
         CrosshairToggle.IsChecked = AppServices.Settings.Crosshair.Mode != CrosshairMode.Off;
+
+        var cat = AppServices.Sprites.Catalog;
+        var now = DateTimeOffset.UtcNow;
+        var drop = cat.NextDrop(now);
+        if (drop is null) { DropTitle.Text = "Sprites"; DropText.Text = "No new drop announced yet"; return; }
+        var named = drop.Parts.Where(p => !p.Leave).SelectMany(p => p.Species).ToList();
+        int mystery = drop.Parts.Where(p => !p.Leave).Sum(p => p.Mystery);
+        var local = drop.Date.ToLocalTime();
+        int days = (local.Date - DateTime.Today).Days;
+        DropTitle.Text = "Next Sprite drop: " + (days == 0 ? "today" : days == 1 ? "tomorrow" : local.ToString("ddd, MMM d", System.Globalization.CultureInfo.GetCultureInfo("en-US")));
+        DropText.Text = named.Count > 0 ? cat.Names(named) + (mystery > 0 ? $" + {mystery} new" : "") : $"{mystery} new {(mystery == 1 ? "Sprite" : "Sprites")}";
+        DropText.ToolTip = DropText.Text;
     }
 
     void PositionNearCursor()
@@ -57,6 +69,7 @@ public partial class TrayMenu : Window
 
     void Crosshair_Click(object s, RoutedEventArgs e) { AppServices.ToggleCrosshair(); Refresh(); }
     void Open_Click(object s, RoutedEventArgs e) { SafeClose(); App.Current.ShowMainWindow(); }
+    void Sprites_Click(object s, RoutedEventArgs e) { SafeClose(); App.Current.ShowMainWindow("sprites"); }
     void Quit_Click(object s, RoutedEventArgs e) { SafeClose(); App.Current.Quit(); }
 }
 
@@ -105,9 +118,9 @@ public sealed class TrayService : IDisposable
         _menu.Show();
     }
 
-    public void Balloon(string title, string text)
+    public void Balloon(string title, string text, bool always = false)
     {
-        if (!AppServices.Settings.General.ShowTrayTips) return;
+        if (!always && !AppServices.Settings.General.ShowTrayTips) return;
         _icon.BalloonTipTitle = title;
         _icon.BalloonTipText = text;
         _icon.ShowBalloonTip(4000);

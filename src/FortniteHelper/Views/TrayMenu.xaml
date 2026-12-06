@@ -37,6 +37,15 @@
                 </StackPanel>
             </CheckBox>
             <Border Height="1" Background="#20FFFFFF" Margin="4,8" />
+            <Button Style="{StaticResource GhostBtn}" HorizontalContentAlignment="Left" Click="Sprites_Click" ToolTip="Open the Sprite calendar">
+                <StackPanel Orientation="Horizontal">
+                    <c:Icon Data="{StaticResource IconSparkle}" Width="16" Height="16" Foreground="#FFD23F" VerticalAlignment="Top" Margin="0,2,0,0" />
+                    <StackPanel Margin="10,0,0,0" Width="196">
+                        <TextBlock x:Name="DropTitle" Text="Next Sprite drop" Foreground="{StaticResource Text}" />
+                        <TextBlock x:Name="DropText" Style="{StaticResource Muted}" FontSize="11.5" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </StackPanel>
+            </Button>
             <Button Style="{StaticResource GhostBtn}" HorizontalContentAlignment="Left" Click="Open_Click">
                 <StackPanel Orientation="Horizontal">
                     <c:Icon Data="{StaticResource IconHome}" Width="16" Height="16" />

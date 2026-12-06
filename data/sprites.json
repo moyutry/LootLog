@@ -1,0 +1,4280 @@
+{
+ "version": 2026120614,
+ "updated": "2026-12-06T14:20:10Z",
+ "source": "spritetrading.com",
+ "current": "ch8s1",
+ "seasons": [
+  {
+   "id": "ch8s1",
+   "name": "Infinite Season 1",
+   "sub": "Chapter 8 · Season 1",
+   "live": true
+  },
+  {
+   "id": "ch7ms",
+   "name": "Treasure Hunters",
+   "sub": "Chapter 7 · Mini Season",
+   "live": false
+  },
+  {
+   "id": "ch7s4",
+   "name": "Override",
+   "sub": "Chapter 7 · Season 4",
+   "live": false
+  },
+  {
+   "id": "ch7s3",
+   "name": "Chapter 7 Season 3",
+   "sub": "Chapter 7 · Season 3",
+   "live": false
+  }
+ ],
+ "variants": [
+  {
+   "id": "base",
+   "name": "Base",
+   "color": "#a5a1ac",
+   "bg": ""
+  },
+  {
+   "id": "gold",
+   "name": "Gold",
+   "color": "#f6c945",
+   "bg": "#956b18"
+  },
+  {
+   "id": "cheatmaster",
+   "name": "Cheat Master",
+   "color": "#57e657",
+   "bg": "#338825"
+  },
+  {
+   "id": "loothacker",
+   "name": "Loot Hacker",
+   "color": "#8b8cff",
+   "bg": "#30218c"
+  },
+  {
+   "id": "reaper",
+   "name": "Bounty Hunter",
+   "color": "#d86bf2",
+   "bg": "#821a94"
+  },
+  {
+   "id": "gummy",
+   "name": "Gummy",
+   "color": "#5cc8ff",
+   "bg": "#952818"
+  },
+  {
+   "id": "galaxy",
+   "name": "Galaxy",
+   "color": "#a99bff",
+   "bg": "#4b238a"
+  },
+  {
+   "id": "gem",
+   "name": "Gem",
+   "color": "#34d399",
+   "bg": "#32617b"
+  },
+  {
+   "id": "holofoil",
+   "name": "Holofoil",
+   "color": "#e879f9",
+   "bg": "#7a2786"
+  },
+  {
+   "id": "cube",
+   "name": "Cube",
+   "color": "#ff7847",
+   "bg": "#4c2984"
+  },
+  {
+   "id": "quack",
+   "name": "Quack",
+   "color": "#a3e635",
+   "bg": "#2e208e"
+  },
+  {
+   "id": "tricktreat",
+   "name": "Trick or Treat",
+   "color": "#ff9a3c",
+   "bg": "#954618"
+  },
+  {
+   "id": "cursed",
+   "name": "Cursed",
+   "color": "#e0526f",
+   "bg": "#844d29"
+  },
+  {
+   "id": "jeweled",
+   "name": "Fortune",
+   "color": "#22d3ee",
+   "bg": "#883126"
+  },
+  {
+   "id": "liquidgold",
+   "name": "Gold",
+   "color": "#f4c430",
+   "bg": "#92681c"
+  },
+  {
+   "id": "i",
+   "name": "Infinite",
+   "color": "#7cc4ff",
+   "bg": "#186795"
+  },
+  {
+   "id": "special",
+   "name": "Out of Time",
+   "color": "#c084fc",
+   "bg": "#231895"
+  }
+ ],
+ "variantBonus": {
+  "i": "Infinite variant: in Infinite POIs it earns Sprite Dust every few seconds.",
+  "special": "Out of Time variant: in Infinite POIs it earns Sprite Dust every few seconds.",
+  "default": "Unvaulted variant: earns Sprite XP 10% faster."
+ },
+ "species": [
+  {
+   "id": "water",
+   "name": "Water",
+   "season": "ch7s3",
+   "dex": 1,
+   "rarity": "rare",
+   "perk": "Hydro Healing",
+   "ability": "Refills shield for you and your nearby squad while in water. Stronger each level."
+  },
+  {
+   "id": "earth",
+   "name": "Earth",
+   "season": "ch7s3",
+   "dex": 2,
+   "rarity": "rare",
+   "perk": "Collector",
+   "ability": "Chance to find extra rare items when opening chests. Higher chance each level."
+  },
+  {
+   "id": "fire",
+   "name": "Fire",
+   "season": "ch7s3",
+   "dex": 3,
+   "rarity": "rare",
+   "perk": "Firefly Frenzy",
+   "ability": "A fiery burst when you deal enough damage to an enemy. Needs less damage each level."
+  },
+  {
+   "id": "duck",
+   "name": "Duck",
+   "season": "ch7s3",
+   "dex": 4,
+   "rarity": "epic",
+   "perk": "Jam Session",
+   "ability": "Emoting or jamming refills your shield. Stronger each level."
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost",
+   "season": "ch7s3",
+   "dex": 5,
+   "rarity": "epic",
+   "perk": "Ghost Reload",
+   "ability": "Cloaks you for a moment when you reload. Lasts longer each level."
+  },
+  {
+   "id": "demon",
+   "name": "Demon",
+   "season": "ch7s3",
+   "dex": 6,
+   "rarity": "epic",
+   "perk": "Siphon",
+   "ability": "Siphon health and shield when you eliminate an opponent. Stronger each level."
+  },
+  {
+   "id": "king",
+   "name": "King",
+   "season": "ch7s3",
+   "dex": 7,
+   "rarity": "epic",
+   "perk": "Scepter Smash",
+   "ability": "Your pickaxe deals more damage. More each level."
+  },
+  {
+   "id": "dream",
+   "name": "Dream",
+   "season": "ch7s3",
+   "dex": 8,
+   "rarity": "legendary",
+   "perk": "Loot Pack",
+   "ability": "A random item every level, then a burst of legendary loot at max level."
+  },
+  {
+   "id": "punk",
+   "name": "Punk",
+   "season": "ch7s3",
+   "dex": 9,
+   "rarity": "legendary",
+   "perk": "Possibly Nothing",
+   "ability": "Infinite magazine size at max level (still uses ammo)."
+  },
+  {
+   "id": "burntpeanut",
+   "name": "Burnt Peanut",
+   "season": "ch7s3",
+   "dex": 10,
+   "rarity": "mythic",
+   "perk": "Burnt Peanut",
+   "ability": "Eliminations can drop extra loot, up to Mythic."
+  },
+  {
+   "id": "zeropoint",
+   "name": "Zero Point",
+   "season": "ch7s3",
+   "dex": 11,
+   "rarity": "mythic",
+   "perk": "Super Shield",
+   "ability": "Spawns a Shield Bubble Jr. when you heal yourself. Lasts longer each level."
+  },
+  {
+   "id": "fishy",
+   "name": "Fishy",
+   "season": "ch7s3",
+   "dex": 12,
+   "rarity": "rare",
+   "perk": "Inflated",
+   "ability": "Much faster swimming, and taking damage briefly speeds you up. Stronger each level."
+  },
+  {
+   "id": "striker",
+   "name": "Striker",
+   "season": "ch7s3",
+   "dex": 13,
+   "rarity": "epic",
+   "perk": "Overdrive Parkour",
+   "ability": "Overdrive when you mantle, hurdle or wall scramble. Lasts longer each level."
+  },
+  {
+   "id": "aura",
+   "name": "Aura",
+   "season": "ch7s3",
+   "dex": 14,
+   "rarity": "epic",
+   "perk": "Charged Up",
+   "ability": "A Shock Rock charge when you deal enough damage. Needs less damage each level."
+  },
+  {
+   "id": "boss",
+   "name": "Boss",
+   "season": "ch7s3",
+   "dex": 15,
+   "rarity": "legendary",
+   "perk": "Boss Health",
+   "ability": "More max health and shield. More each level."
+  },
+  {
+   "id": "grim",
+   "name": "Grim",
+   "season": "ch7s3",
+   "dex": 16,
+   "rarity": "mythic",
+   "perk": "Dark Intel",
+   "ability": "Players who attack you get marked for a while."
+  },
+  {
+   "id": "air",
+   "name": "Air",
+   "season": "ch7s3",
+   "dex": 17,
+   "rarity": "rare",
+   "perk": "Air Speed",
+   "ability": "Faster sprinting, higher sprint jumps and no fall damage."
+  },
+  {
+   "id": "seven",
+   "name": "Seven",
+   "season": "ch7s3",
+   "dex": 18,
+   "rarity": "legendary",
+   "perk": "Scout",
+   "ability": "Enemy footprints are visible to your squad. They last longer each level."
+  },
+  {
+   "id": "fossilmeal",
+   "name": "Batman",
+   "season": "ch7s3",
+   "dex": 19,
+   "rarity": "mythic",
+   "perk": "Bat Cape",
+   "ability": "Deploy the Bat Cape in midair. Launches higher each level."
+  },
+  {
+   "id": "companystargazer",
+   "name": "Pollo",
+   "season": "ch7s3",
+   "dex": 20,
+   "rarity": "mythic",
+   "perk": "Pollo",
+   "ability": "Slowly refills shield for you and nearby squadmates after an elimination."
+  },
+  {
+   "id": "cokeparmesan",
+   "name": "Vini Jr.",
+   "season": "ch7s3",
+   "dex": 21,
+   "rarity": "mythic",
+   "perk": "Vini Jr.",
+   "ability": "Sprinting makes your slide destructive, and slide-kicking an enemy boosts fire rate and reload speed."
+  },
+  {
+   "id": "pedicureantacid",
+   "name": "Ironmouse",
+   "season": "ch7s3",
+   "dex": 22,
+   "rarity": "mythic",
+   "perk": "Ironmouse",
+   "ability": "Regenerates health when you're low, with cloak and low gravity while healing."
+  },
+  {
+   "id": "fillergrunt",
+   "name": "John Wick",
+   "season": "ch7s3",
+   "dex": 23,
+   "rarity": "mythic",
+   "perk": "John Wick",
+   "ability": "Knocking a player reveals other enemies nearby."
+  },
+  {
+   "id": "peely",
+   "name": "Peeky Peely",
+   "season": "ch7s3",
+   "dex": 24,
+   "rarity": "legendary",
+   "perk": "Come At Me",
+   "ability": "Pings nearby players carrying rare Sprites, but marks you on the map. Bigger radius each level."
+  },
+  {
+   "id": "llama",
+   "name": "Llama",
+   "season": "ch7s3",
+   "dex": 25,
+   "rarity": "legendary",
+   "perk": "WeaponSmith",
+   "ability": "Opening ammo boxes can upgrade a weapon."
+  },
+  {
+   "id": "sonic",
+   "name": "Sonic",
+   "season": "ch7s4",
+   "dex": 26,
+   "rarity": "epic",
+   "perk": "Gotta Go Fast",
+   "ability": "Sprint faster with each level."
+  },
+  {
+   "id": "tails",
+   "name": "Tails",
+   "season": "ch7s4",
+   "dex": 27,
+   "rarity": "epic",
+   "perk": "Tails Hover",
+   "ability": "Active (jump in the air): hover with the help of Tails."
+  },
+  {
+   "id": "shadow",
+   "name": "Shadow",
+   "season": "ch7s4",
+   "dex": 28,
+   "rarity": "epic",
+   "perk": "Reload Over Time",
+   "ability": "Reloads your other weapons over time. At max level it reloads the one in your hands too."
+  },
+  {
+   "id": "8bit",
+   "name": "8-Bit",
+   "season": "ch7s4",
+   "dex": 29,
+   "rarity": "rare",
+   "perk": "8-Bit",
+   "ability": "Find an 8-Bit Shotgun in your next chest, with a score multiplier."
+  },
+  {
+   "id": "jackrabbit",
+   "name": "Jackrabbit",
+   "season": "ch7s4",
+   "dex": 30,
+   "rarity": "legendary",
+   "perk": "Air Hop",
+   "ability": "Active (jump in the air): double jump."
+  },
+  {
+   "id": "crown",
+   "name": "Crown",
+   "season": "ch7s4",
+   "dex": 31,
+   "rarity": "mythic",
+   "perk": "Crown",
+   "ability": "Levels up only by winning matches while equipped. Mastered with 1 win, and new variants unlock after mastering."
+  },
+  {
+   "id": "killswitch",
+   "name": "Killswitch",
+   "season": "ch7s4",
+   "dex": 32,
+   "rarity": "legendary",
+   "perk": "Killswitch",
+   "ability": "Active (aim in the air): enter Hangtime with better accuracy."
+  },
+  {
+   "id": "klombo",
+   "name": "Klombo",
+   "season": "ch7s4",
+   "dex": 33,
+   "rarity": "mythic",
+   "perk": "Rewarding Meals",
+   "ability": "Random items every level. Levels up only by eating or drinking items."
+  },
+  {
+   "id": "jonesy",
+   "name": "Jonesy",
+   "season": "ch7s4",
+   "dex": 34,
+   "rarity": "rare",
+   "perk": "Jonesy",
+   "ability": "Recover some health or shield shortly after taking damage."
+  },
+  {
+   "id": "adventure",
+   "name": "Adventure",
+   "season": "ch7s4",
+   "dex": 35,
+   "rarity": "rare",
+   "perk": "Adventure",
+   "ability": "Upgrades a random item in your inventory every level."
+  },
+  {
+   "id": "bush",
+   "name": "Bush",
+   "season": "ch7s4",
+   "dex": 36,
+   "rarity": "rare",
+   "perk": "Bush",
+   "ability": "Gives you a bush after a while. At max level, a bush on every elimination."
+  },
+  {
+   "id": "stormscout",
+   "name": "Storm Scout",
+   "season": "ch7s4",
+   "dex": 37,
+   "rarity": "rare",
+   "perk": "Storm Caller",
+   "ability": "Overdrive after taking enough storm damage. Reveals future storm circles at max level."
+  },
+  {
+   "id": "improvedslide",
+   "name": "Mega Man",
+   "season": "ch7s4",
+   "dex": 38,
+   "rarity": "rare",
+   "perk": "Improved Slide",
+   "ability": "Less friction when sliding or swimming, so you slide farther each level."
+  },
+  {
+   "id": "overshield",
+   "name": "Overshield",
+   "season": "ch7s4",
+   "dex": 39,
+   "rarity": "epic",
+   "perk": "Overshield",
+   "ability": "Grants overshield that grows with level."
+  },
+  {
+   "id": "winnerb",
+   "name": "X-Ray",
+   "season": "ch7s4",
+   "dex": 40,
+   "rarity": "legendary",
+   "perk": "Heightened Senses",
+   "ability": "Every so often, marks enemies around you."
+  },
+  {
+   "id": "winnerc",
+   "name": "Onigiri",
+   "season": "ch7s4",
+   "dex": 41,
+   "rarity": "rare",
+   "perk": "Energizing Meal",
+   "ability": "Overdrive after you eat or drink a consumable."
+  },
+  {
+   "id": "ghostdamage",
+   "name": "Blinky",
+   "season": "ch7s4",
+   "dex": 42,
+   "rarity": "legendary",
+   "perk": "Ghost Damage",
+   "ability": "Cloaks you for a moment when you take damage."
+  },
+  {
+   "id": "birthday",
+   "name": "Birthday",
+   "season": "ch7s4",
+   "dex": 43,
+   "rarity": "rare",
+   "perk": "Birthday",
+   "ability": "Chests can spawn a piece of cake. At max level, eliminations can too."
+  },
+  {
+   "id": "increaseheals",
+   "name": "Morgana",
+   "season": "ch7s4",
+   "dex": 44,
+   "rarity": "epic",
+   "perk": "Increase Heals",
+   "ability": "Healing items work better."
+  },
+  {
+   "id": "bodyslam",
+   "name": "Crash Bandicoot",
+   "season": "ch7s4",
+   "dex": 45,
+   "rarity": "legendary",
+   "perk": "Body Slam",
+   "ability": "Active (jump in the air): a whirlwind attack that damages and knocks back nearby enemies."
+  },
+  {
+   "id": "winnera",
+   "name": "Pond",
+   "season": "ch7s4",
+   "dex": 46,
+   "rarity": "epic",
+   "perk": "Extra Bouncy",
+   "ability": "Active: jump right after landing for a Super Jump. Charges refill over time."
+  },
+  {
+   "id": "phasedash",
+   "name": "Spooky Dash",
+   "season": "ch7s4",
+   "dex": 47,
+   "rarity": "mythic",
+   "perk": "Spooky Dash",
+   "ability": "Active (jump in the air): dash through some objects. Charges refill over time."
+  },
+  {
+   "id": "winnerd",
+   "name": "Dumpster Dive",
+   "season": "ch7s4",
+   "dex": 48,
+   "rarity": "epic",
+   "perk": "Dumpster Dive",
+   "ability": "Food heals more. Find food when jumping out of props, and sometimes in containers."
+  },
+  {
+   "id": "increasedmelee",
+   "name": "The Deer",
+   "season": "ch7s4",
+   "dex": 49,
+   "rarity": "legendary",
+   "perk": "Increased Melee",
+   "ability": "Melee attacks deal more damage."
+  },
+  {
+   "id": "healthsiphon",
+   "name": "Vampire",
+   "season": "ch7s4",
+   "dex": 50,
+   "rarity": "legendary",
+   "perk": "Vampire",
+   "ability": "Recover health when you damage an enemy."
+  },
+  {
+   "id": "winnere",
+   "name": "Honey",
+   "season": "ch7s4",
+   "dex": 51,
+   "rarity": "epic",
+   "perk": "Not the Bees!",
+   "ability": "Hits with ranged weapons can spawn bees where they land."
+  },
+  {
+   "id": "cargolying",
+   "name": "One Wish Willow",
+   "season": "ch7s4",
+   "dex": 52,
+   "rarity": "mythic",
+   "perk": "Cargo Lying",
+   "ability": "Steal the equipped Sprites of players you eliminate, and push everything away when damaged. Gets upset when removed and marks you on the map."
+  },
+  {
+   "id": "peelybones",
+   "name": "Halfpeel'd",
+   "season": "ch7ms",
+   "dex": 53,
+   "rarity": "rare",
+   "perk": "Marked Graves",
+   "ability": "Marks eliminations on the map. Bigger radius each level."
+  },
+  {
+   "id": "parrot",
+   "name": "Re-Pete",
+   "season": "ch7ms",
+   "dex": 54,
+   "rarity": "rare",
+   "perk": "Re-Pete",
+   "ability": "Faster reloads, with a chance to refund ammo. Better each level."
+  },
+  {
+   "id": "barreloffish",
+   "name": "Barry O'Fish",
+   "season": "ch7ms",
+   "dex": 55,
+   "rarity": "rare",
+   "perk": "Strong Swimmer",
+   "ability": "Tactical sprint drains less stamina in water. Gain Slap at max level."
+  },
+  {
+   "id": "compass",
+   "name": "Wayfinder",
+   "season": "ch7ms",
+   "dex": 56,
+   "rarity": "rare",
+   "perk": "Wayfinder",
+   "ability": "Reveals nearby Sprites and gives more items from Buried Chests. Bigger radius each level."
+  },
+  {
+   "id": "treasurechest",
+   "name": "Chester",
+   "season": "ch7ms",
+   "dex": 57,
+   "rarity": "epic",
+   "perk": "Bonus Prize",
+   "ability": "Chance of extra loot from Treasure Chests, and no fall damage. Higher chance each level."
+  },
+  {
+   "id": "unbotheredfish",
+   "name": "Kelper",
+   "season": "ch7ms",
+   "dex": 58,
+   "rarity": "epic",
+   "perk": "Kelper",
+   "ability": "Restores health over time while in water. More each level."
+  },
+  {
+   "id": "treasuremap",
+   "name": "Exmarks",
+   "season": "ch7ms",
+   "dex": 59,
+   "rarity": "epic",
+   "perk": "Exmarks",
+   "ability": "Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at max level."
+  },
+  {
+   "id": "squibbly",
+   "name": "Lil' Squibbly",
+   "season": "ch7ms",
+   "dex": 60,
+   "rarity": "epic",
+   "perk": "Sunken Treasure",
+   "ability": "Jump into fishing spots to fish them for bonus loot. Better items each level."
+  },
+  {
+   "id": "feedjet",
+   "name": "Transponder Snail",
+   "season": "ch7ms",
+   "dex": 61,
+   "rarity": "legendary",
+   "perk": "Transponder Snail",
+   "ability": ""
+  },
+  {
+   "id": "playmakerbrewery",
+   "name": "Lil' Flacko",
+   "season": "ch7ms",
+   "dex": 62,
+   "rarity": "legendary",
+   "perk": "Lil' Flacko",
+   "ability": "A small shockwave on landing knocks enemies back, and no fall damage. Stronger each level."
+  },
+  {
+   "id": "rookgecko",
+   "name": "Lil' Uzi Vert Jr.",
+   "season": "ch7ms",
+   "dex": 63,
+   "rarity": "legendary",
+   "perk": "Lil' Uzi Vert Jr.",
+   "ability": "A Chug Splash effect when you restore shield. Shorter cooldown each level."
+  },
+  {
+   "id": "coinpile",
+   "name": "Plundarrgh",
+   "season": "ch7ms",
+   "dex": 64,
+   "rarity": "mythic",
+   "perk": "Plundarrgh",
+   "ability": "Opening a chest boosts your pickaxe and movement speed. Lasts longer each level."
+  },
+  {
+   "id": "starlight",
+   "name": "Sweet Dreams",
+   "season": "ch7ms",
+   "dex": 65,
+   "rarity": "mythic",
+   "perk": "Sweet Dreams",
+   "ability": "A random item every level and Mythic loot at max level. Extracts itself at level 5."
+  },
+  {
+   "id": "piratecalamari",
+   "name": "Squiplash",
+   "season": "ch7ms",
+   "dex": 66,
+   "rarity": "epic",
+   "perk": "Squiplash",
+   "ability": "Drops a Healing Smoke Bomb when your health is low. Better each level."
+  },
+  {
+   "id": "whitetiger",
+   "name": "Sir Oscar the Second",
+   "season": "ch7ms",
+   "dex": 67,
+   "rarity": "legendary",
+   "perk": "Sir Oscar the Second",
+   "ability": "More pickaxe damage, and a quick speed boost when your shield breaks. Stronger each level."
+  },
+  {
+   "id": "daffodilchurn",
+   "name": "Mini Miku",
+   "season": "ch7ms",
+   "dex": 68,
+   "rarity": "mythic",
+   "perk": "Mini Miku",
+   "ability": "A Friendship Bubble when you emote with other players. Shorter cooldown each level."
+  },
+  {
+   "id": "yortmelee",
+   "name": "Zee",
+   "season": "ch7ms",
+   "dex": 69,
+   "rarity": "mythic",
+   "perk": "Zee",
+   "ability": "Regenerating Zero Point dash charges."
+  },
+  {
+   "id": "nox",
+   "name": "Nox",
+   "season": "ch8s1",
+   "dex": 70,
+   "rarity": "legendary",
+   "perk": "Nox Haste",
+   "ability": "Shortens all cooldowns and recharge times."
+  },
+  {
+   "id": "bookwyrm",
+   "name": "Specks",
+   "season": "ch8s1",
+   "dex": 71,
+   "rarity": "rare",
+   "perk": "Shared Wisdom",
+   "ability": "The other Sprites in your inventory get a share of the Sprite XP you earn."
+  },
+  {
+   "id": "triage",
+   "name": "Stitchup",
+   "season": "ch8s1",
+   "dex": 72,
+   "rarity": "rare",
+   "perk": "First Aid",
+   "ability": "Healing items heal you for more."
+  },
+  {
+   "id": "motorhead",
+   "name": "Fixem",
+   "season": "ch8s1",
+   "dex": 73,
+   "rarity": "rare",
+   "perk": "Suped Up",
+   "ability": "Your squad's vehicles get extra health and burn less fuel."
+  },
+  {
+   "id": "burdee",
+   "name": "Burdie",
+   "season": "ch8s1",
+   "dex": 74,
+   "rarity": "epic",
+   "perk": "Shared Snacks",
+   "ability": "Squadmates near you get 10-50% of any healing item you use."
+  },
+  {
+   "id": "knight",
+   "name": "Maddival",
+   "season": "ch8s1",
+   "dex": 75,
+   "rarity": "epic",
+   "perk": "Knight's Resolve",
+   "ability": "Spawns a Shield Bubble Jr. when your shield breaks."
+  },
+  {
+   "id": "forageable",
+   "name": "Durrry",
+   "season": "ch8s1",
+   "dex": 76,
+   "rarity": "epic",
+   "perk": "Hearty Gains",
+   "ability": "Find food when you loot containers, and food heals more."
+  },
+  {
+   "id": "commando",
+   "name": "Cammo",
+   "season": "ch8s1",
+   "dex": 77,
+   "rarity": "legendary",
+   "perk": "Full Armory",
+   "ability": "Ammo on every level up. At max level, ammo on every elimination."
+  },
+  {
+   "id": "assassin",
+   "name": "Dirk",
+   "season": "ch8s1",
+   "dex": 78,
+   "rarity": "legendary",
+   "perk": "Silent Infil",
+   "ability": "Crouch for a few seconds to cloak. Lasts longer each level."
+  },
+  {
+   "id": "infinity",
+   "name": "Fin",
+   "season": "ch8s1",
+   "dex": 79,
+   "rarity": "mythic",
+   "perk": "Surpassing Infinity",
+   "ability": "Levels up only by eliminating Infinites and extracts itself at max level. At max level an Infinite can hold two Infinite-rarity items."
+  }
+ ],
+ "sprites": [
+  {
+   "id": "water",
+   "species": "water",
+   "variant": "base",
+   "name": "Water",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "m12mvysjp3w"
+  },
+  {
+   "id": "gold-water",
+   "species": "water",
+   "variant": "gold",
+   "name": "Gold Water",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "mmsmvysjpic"
+  },
+  {
+   "id": "gummy-water",
+   "species": "water",
+   "variant": "gummy",
+   "name": "Gummy Water",
+   "rarity": "rare",
+   "bg": "#952818",
+   "v": "tfamvysjpic"
+  },
+  {
+   "id": "galaxy-water",
+   "species": "water",
+   "variant": "galaxy",
+   "name": "Galaxy Water",
+   "rarity": "rare",
+   "bg": "#4b238a",
+   "v": "s3qmvysjpmg"
+  },
+  {
+   "id": "gem-water",
+   "species": "water",
+   "variant": "gem",
+   "name": "Gem Water",
+   "rarity": "rare",
+   "bg": "#32617b",
+   "v": "nzomvysjpt8"
+  },
+  {
+   "id": "holofoil-water",
+   "species": "water",
+   "variant": "holofoil",
+   "name": "Holofoil Water",
+   "rarity": "rare",
+   "bg": "#7a2786",
+   "v": "s3wmvysjpy0"
+  },
+  {
+   "id": "quack-water",
+   "species": "water",
+   "variant": "quack",
+   "name": "Quack Water",
+   "rarity": "rare",
+   "bg": "#2e208e",
+   "v": "r8mmvysjpz4"
+  },
+  {
+   "id": "earth",
+   "species": "earth",
+   "variant": "base",
+   "name": "Earth",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "hsumvysjpy0"
+  },
+  {
+   "id": "gold-earth",
+   "species": "earth",
+   "variant": "gold",
+   "name": "Gold Earth",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "lnsmvysjq4c"
+  },
+  {
+   "id": "gummy-earth",
+   "species": "earth",
+   "variant": "gummy",
+   "name": "Gummy Earth",
+   "rarity": "rare",
+   "bg": "#952818",
+   "v": "p32mvysjq5s"
+  },
+  {
+   "id": "galaxy-earth",
+   "species": "earth",
+   "variant": "galaxy",
+   "name": "Galaxy Earth",
+   "rarity": "rare",
+   "bg": "#4b238a",
+   "v": "mgumvysjq5c"
+  },
+  {
+   "id": "gem-earth",
+   "species": "earth",
+   "variant": "gem",
+   "name": "Gem Earth",
+   "rarity": "rare",
+   "bg": "#32617b",
+   "v": "l8amvysjq6k"
+  },
+  {
+   "id": "cube-earth",
+   "species": "earth",
+   "variant": "cube",
+   "name": "Cube Earth",
+   "rarity": "rare",
+   "bg": "#4c2984",
+   "v": "i5kmvysjqhk"
+  },
+  {
+   "id": "quack-earth",
+   "species": "earth",
+   "variant": "quack",
+   "name": "Quack Earth",
+   "rarity": "rare",
+   "bg": "#2e208e",
+   "v": "kxamvysjqi8"
+  },
+  {
+   "id": "fire",
+   "species": "fire",
+   "variant": "base",
+   "name": "Fire",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "i2emvysjqsc"
+  },
+  {
+   "id": "gold-fire",
+   "species": "fire",
+   "variant": "gold",
+   "name": "Gold Fire",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "mnqmvysjqtk"
+  },
+  {
+   "id": "gummy-fire",
+   "species": "fire",
+   "variant": "gummy",
+   "name": "Gummy Fire",
+   "rarity": "rare",
+   "bg": "#952818",
+   "v": "vq8mvysjqus"
+  },
+  {
+   "id": "galaxy-fire",
+   "species": "fire",
+   "variant": "galaxy",
+   "name": "Galaxy Fire",
+   "rarity": "rare",
+   "bg": "#4b238a",
+   "v": "rwcmvysjqvw"
+  },
+  {
+   "id": "holofoil-fire",
+   "species": "fire",
+   "variant": "holofoil",
+   "name": "Holofoil Fire",
+   "rarity": "rare",
+   "bg": "#7a2786",
+   "v": "qramvysjr7o"
+  },
+  {
+   "id": "cube-fire",
+   "species": "fire",
+   "variant": "cube",
+   "name": "Cube Fire",
+   "rarity": "rare",
+   "bg": "#4c2984",
+   "v": "jymmvysjr9o"
+  },
+  {
+   "id": "quack-fire",
+   "species": "fire",
+   "variant": "quack",
+   "name": "Quack Fire",
+   "rarity": "rare",
+   "bg": "#2e208e",
+   "v": "m8omvysjrdk"
+  },
+  {
+   "id": "duck",
+   "species": "duck",
+   "variant": "base",
+   "name": "Duck",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "dl2mvysjruk"
+  },
+  {
+   "id": "gold-duck",
+   "species": "duck",
+   "variant": "gold",
+   "name": "Gold Duck",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "frumvysjrvs"
+  },
+  {
+   "id": "gummy-duck",
+   "species": "duck",
+   "variant": "gummy",
+   "name": "Gummy Duck",
+   "rarity": "epic",
+   "bg": "#952818",
+   "v": "l5umvysjrvs"
+  },
+  {
+   "id": "galaxy-duck",
+   "species": "duck",
+   "variant": "galaxy",
+   "name": "Galaxy Duck",
+   "rarity": "epic",
+   "bg": "#4b238a",
+   "v": "kiwmvysjrxs"
+  },
+  {
+   "id": "gem-duck",
+   "species": "duck",
+   "variant": "gem",
+   "name": "Gem Duck",
+   "rarity": "epic",
+   "bg": "#32617b",
+   "v": "ffomvysjsfs"
+  },
+  {
+   "id": "ghost",
+   "species": "ghost",
+   "variant": "base",
+   "name": "Ghost",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "cz2mvysjsh9"
+  },
+  {
+   "id": "gold-ghost",
+   "species": "ghost",
+   "variant": "gold",
+   "name": "Gold Ghost",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "gtmmvysjsh9"
+  },
+  {
+   "id": "gummy-ghost",
+   "species": "ghost",
+   "variant": "gummy",
+   "name": "Gummy Ghost",
+   "rarity": "epic",
+   "bg": "#952818",
+   "v": "mdomvysjsjs"
+  },
+  {
+   "id": "galaxy-ghost",
+   "species": "ghost",
+   "variant": "galaxy",
+   "name": "Galaxy Ghost",
+   "rarity": "epic",
+   "bg": "#4b238a",
+   "v": "h9cmvysjstx"
+  },
+  {
+   "id": "holofoil-ghost",
+   "species": "ghost",
+   "variant": "holofoil",
+   "name": "Holofoil Ghost",
+   "rarity": "epic",
+   "bg": "#7a2786",
+   "v": "llsmvysjsv7"
+  },
+  {
+   "id": "demon",
+   "species": "demon",
+   "variant": "base",
+   "name": "Demon",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "i38mvysjtya"
+  },
+  {
+   "id": "gold-demon",
+   "species": "demon",
+   "variant": "gold",
+   "name": "Gold Demon",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "mhwmvysjtzs"
+  },
+  {
+   "id": "gummy-demon",
+   "species": "demon",
+   "variant": "gummy",
+   "name": "Gummy Demon",
+   "rarity": "epic",
+   "bg": "#952818",
+   "v": "mg8mvysjtzs"
+  },
+  {
+   "id": "galaxy-demon",
+   "species": "demon",
+   "variant": "galaxy",
+   "name": "Galaxy Demon",
+   "rarity": "epic",
+   "bg": "#4b238a",
+   "v": "n0umvysju29"
+  },
+  {
+   "id": "gem-demon",
+   "species": "demon",
+   "variant": "gem",
+   "name": "Gem Demon",
+   "rarity": "epic",
+   "bg": "#32617b",
+   "v": "it4mvysjuec"
+  },
+  {
+   "id": "king",
+   "species": "king",
+   "variant": "base",
+   "name": "King",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "g5ymvysjvjk"
+  },
+  {
+   "id": "gold-king",
+   "species": "king",
+   "variant": "gold",
+   "name": "Gold King",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "idimvysjvla"
+  },
+  {
+   "id": "gummy-king",
+   "species": "king",
+   "variant": "gummy",
+   "name": "Gummy King",
+   "rarity": "epic",
+   "bg": "#952818",
+   "v": "ndumvysjvmt"
+  },
+  {
+   "id": "galaxy-king",
+   "species": "king",
+   "variant": "galaxy",
+   "name": "Galaxy King",
+   "rarity": "epic",
+   "bg": "#4b238a",
+   "v": "ls2mvysjvrc"
+  },
+  {
+   "id": "holofoil-king",
+   "species": "king",
+   "variant": "holofoil",
+   "name": "Holofoil King",
+   "rarity": "epic",
+   "bg": "#7a2786",
+   "v": "lxkmvysjw3n"
+  },
+  {
+   "id": "dream",
+   "species": "dream",
+   "variant": "base",
+   "name": "Dream",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "dyemvysjt18"
+  },
+  {
+   "id": "gold-dream",
+   "species": "dream",
+   "variant": "gold",
+   "name": "Gold Dream",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "eo8mvysjt4m"
+  },
+  {
+   "id": "gummy-dream",
+   "species": "dream",
+   "variant": "gummy",
+   "name": "Gummy Dream",
+   "rarity": "legendary",
+   "bg": "#952818",
+   "v": "n4wmvysjt8n"
+  },
+  {
+   "id": "galaxy-dream",
+   "species": "dream",
+   "variant": "galaxy",
+   "name": "Galaxy Dream",
+   "rarity": "legendary",
+   "bg": "#4b238a",
+   "v": "hxcmvysjt9p"
+  },
+  {
+   "id": "cube-dream",
+   "species": "dream",
+   "variant": "cube",
+   "name": "Cube Dream",
+   "rarity": "legendary",
+   "bg": "#4c2984",
+   "v": "ewwmvysjtm5"
+  },
+  {
+   "id": "punk",
+   "species": "punk",
+   "variant": "base",
+   "name": "Punk",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "ec0mvysjuuu"
+  },
+  {
+   "id": "gold-punk",
+   "species": "punk",
+   "variant": "gold",
+   "name": "Gold Punk",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "hw4mvysjuuu"
+  },
+  {
+   "id": "gummy-punk",
+   "species": "punk",
+   "variant": "gummy",
+   "name": "Gummy Punk",
+   "rarity": "legendary",
+   "bg": "#952818",
+   "v": "mwqmvysjuzg"
+  },
+  {
+   "id": "galaxy-punk",
+   "species": "punk",
+   "variant": "galaxy",
+   "name": "Galaxy Punk",
+   "rarity": "legendary",
+   "bg": "#4b238a",
+   "v": "lyamvysjv5l"
+  },
+  {
+   "id": "cube-punk",
+   "species": "punk",
+   "variant": "cube",
+   "name": "Cube Punk",
+   "rarity": "legendary",
+   "bg": "#4c2984",
+   "v": "gj2mvysjvck"
+  },
+  {
+   "id": "burntpeanut",
+   "species": "burntpeanut",
+   "variant": "base",
+   "name": "Burnt Peanut",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "i56mvysjw4u"
+  },
+  {
+   "id": "zeropoint",
+   "species": "zeropoint",
+   "variant": "base",
+   "name": "Zero Point",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "hqomvysjwnc"
+  },
+  {
+   "id": "gold-zeropoint",
+   "species": "zeropoint",
+   "variant": "gold",
+   "name": "Gold Zero Point",
+   "rarity": "mythic",
+   "bg": "#956b18",
+   "v": "lvwmvysjwye"
+  },
+  {
+   "id": "gummy-zeropoint",
+   "species": "zeropoint",
+   "variant": "gummy",
+   "name": "Gummy Zero Point",
+   "rarity": "mythic",
+   "bg": "#952818",
+   "v": "o0emvysjwpy"
+  },
+  {
+   "id": "galaxy-zeropoint",
+   "species": "zeropoint",
+   "variant": "galaxy",
+   "name": "Galaxy Zero Point",
+   "rarity": "mythic",
+   "bg": "#4b238a",
+   "v": "lg0mvysjwrs"
+  },
+  {
+   "id": "gem-zeropoint",
+   "species": "zeropoint",
+   "variant": "gem",
+   "name": "Gem Zero Point",
+   "rarity": "mythic",
+   "bg": "#32617b",
+   "v": "m5wmvysjxas"
+  },
+  {
+   "id": "holofoil-zeropoint",
+   "species": "zeropoint",
+   "variant": "holofoil",
+   "name": "Holofoil Zero Point",
+   "rarity": "mythic",
+   "bg": "#7a2786",
+   "v": "kz0mvysjxed"
+  },
+  {
+   "id": "cube-zeropoint",
+   "species": "zeropoint",
+   "variant": "cube",
+   "name": "Cube Zero Point",
+   "rarity": "mythic",
+   "bg": "#4c2984",
+   "v": "h98mvysjxed"
+  },
+  {
+   "id": "quack-zeropoint",
+   "species": "zeropoint",
+   "variant": "quack",
+   "name": "Quack Zero Point",
+   "rarity": "mythic",
+   "bg": "#2e208e",
+   "v": "ne0mvysjxhu"
+  },
+  {
+   "id": "fishy",
+   "species": "fishy",
+   "variant": "base",
+   "name": "Fishy",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "dbsmvysjxpc"
+  },
+  {
+   "id": "gold-fishy",
+   "species": "fishy",
+   "variant": "gold",
+   "name": "Gold Fishy",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "f2kmvysjxsp"
+  },
+  {
+   "id": "gummy-fishy",
+   "species": "fishy",
+   "variant": "gummy",
+   "name": "Gummy Fishy",
+   "rarity": "rare",
+   "bg": "#952818",
+   "v": "iyumvysjxsp"
+  },
+  {
+   "id": "galaxy-fishy",
+   "species": "fishy",
+   "variant": "galaxy",
+   "name": "Galaxy Fishy",
+   "rarity": "rare",
+   "bg": "#4b238a",
+   "v": "jb4mvysjxyx"
+  },
+  {
+   "id": "cube-fishy",
+   "species": "fishy",
+   "variant": "cube",
+   "name": "Cube Fishy",
+   "rarity": "rare",
+   "bg": "#4c2984",
+   "v": "ev0mvysjy2m"
+  },
+  {
+   "id": "striker",
+   "species": "striker",
+   "variant": "base",
+   "name": "Striker",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "ejsmvysjyb0"
+  },
+  {
+   "id": "gold-striker",
+   "species": "striker",
+   "variant": "gold",
+   "name": "Gold Striker",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "hr8mvysjyc4"
+  },
+  {
+   "id": "gummy-striker",
+   "species": "striker",
+   "variant": "gummy",
+   "name": "Gummy Striker",
+   "rarity": "epic",
+   "bg": "#952818",
+   "v": "k4smvysjyfp"
+  },
+  {
+   "id": "galaxy-striker",
+   "species": "striker",
+   "variant": "galaxy",
+   "name": "Galaxy Striker",
+   "rarity": "epic",
+   "bg": "#4b238a",
+   "v": "i96mvysjyhz"
+  },
+  {
+   "id": "holofoil-striker",
+   "species": "striker",
+   "variant": "holofoil",
+   "name": "Holofoil Striker",
+   "rarity": "epic",
+   "bg": "#7a2786",
+   "v": "jqsmvysjytc"
+  },
+  {
+   "id": "aura",
+   "species": "aura",
+   "variant": "base",
+   "name": "Aura",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "f0kmvysjyvj"
+  },
+  {
+   "id": "gold-aura",
+   "species": "aura",
+   "variant": "gold",
+   "name": "Gold Aura",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "ic8mvysjz46"
+  },
+  {
+   "id": "gummy-aura",
+   "species": "aura",
+   "variant": "gummy",
+   "name": "Gummy Aura",
+   "rarity": "epic",
+   "bg": "#952818",
+   "v": "lo6mvysjz5d"
+  },
+  {
+   "id": "galaxy-aura",
+   "species": "aura",
+   "variant": "galaxy",
+   "name": "Galaxy Aura",
+   "rarity": "epic",
+   "bg": "#4b238a",
+   "v": "krcmvysjzc5"
+  },
+  {
+   "id": "gem-aura",
+   "species": "aura",
+   "variant": "gem",
+   "name": "Gem Aura",
+   "rarity": "epic",
+   "bg": "#32617b",
+   "v": "hqemvysjzdk"
+  },
+  {
+   "id": "boss",
+   "species": "boss",
+   "variant": "base",
+   "name": "Boss",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "c1kmvysjzm7"
+  },
+  {
+   "id": "gold-boss",
+   "species": "boss",
+   "variant": "gold",
+   "name": "Gold Boss",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "fjsmvysjzoy"
+  },
+  {
+   "id": "gummy-boss",
+   "species": "boss",
+   "variant": "gummy",
+   "name": "Gummy Boss",
+   "rarity": "legendary",
+   "bg": "#952818",
+   "v": "ofcmvysjzoy"
+  },
+  {
+   "id": "galaxy-boss",
+   "species": "boss",
+   "variant": "galaxy",
+   "name": "Galaxy Boss",
+   "rarity": "legendary",
+   "bg": "#4b238a",
+   "v": "j9kmvysjzoy"
+  },
+  {
+   "id": "cube-boss",
+   "species": "boss",
+   "variant": "cube",
+   "name": "Cube Boss",
+   "rarity": "legendary",
+   "bg": "#4c2984",
+   "v": "ewwmvysjzxt"
+  },
+  {
+   "id": "grim",
+   "species": "grim",
+   "variant": "base",
+   "name": "Grim",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "essmvysk01f"
+  },
+  {
+   "id": "gold-grim",
+   "species": "grim",
+   "variant": "gold",
+   "name": "Gold Grim",
+   "rarity": "mythic",
+   "bg": "#956b18",
+   "v": "kxqmvysk01f"
+  },
+  {
+   "id": "gummy-grim",
+   "species": "grim",
+   "variant": "gummy",
+   "name": "Gummy Grim",
+   "rarity": "mythic",
+   "bg": "#952818",
+   "v": "na6mvysk02r"
+  },
+  {
+   "id": "galaxy-grim",
+   "species": "grim",
+   "variant": "galaxy",
+   "name": "Galaxy Grim",
+   "rarity": "mythic",
+   "bg": "#4b238a",
+   "v": "n2mmvysk0ce"
+  },
+  {
+   "id": "gem-grim",
+   "species": "grim",
+   "variant": "gem",
+   "name": "Gem Grim",
+   "rarity": "mythic",
+   "bg": "#32617b",
+   "v": "kommvysk0f9"
+  },
+  {
+   "id": "holofoil-grim",
+   "species": "grim",
+   "variant": "holofoil",
+   "name": "Holofoil Grim",
+   "rarity": "mythic",
+   "bg": "#7a2786",
+   "v": "m5kmvysk0f9"
+  },
+  {
+   "id": "cube-grim",
+   "species": "grim",
+   "variant": "cube",
+   "name": "Cube Grim",
+   "rarity": "mythic",
+   "bg": "#4c2984",
+   "v": "f88mvysk0f9"
+  },
+  {
+   "id": "air",
+   "species": "air",
+   "variant": "base",
+   "name": "Air",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "fqkmvysk0y0"
+  },
+  {
+   "id": "gold-air",
+   "species": "air",
+   "variant": "gold",
+   "name": "Gold Air",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "jfgmvysk0y0"
+  },
+  {
+   "id": "gummy-air",
+   "species": "air",
+   "variant": "gummy",
+   "name": "Gummy Air",
+   "rarity": "rare",
+   "bg": "#952818",
+   "v": "pbemvysk11j"
+  },
+  {
+   "id": "galaxy-air",
+   "species": "air",
+   "variant": "galaxy",
+   "name": "Galaxy Air",
+   "rarity": "rare",
+   "bg": "#4b238a",
+   "v": "muemvysk10b"
+  },
+  {
+   "id": "holofoil-air",
+   "species": "air",
+   "variant": "holofoil",
+   "name": "Holofoil Air",
+   "rarity": "rare",
+   "bg": "#7a2786",
+   "v": "puqmvysk1br"
+  },
+  {
+   "id": "seven",
+   "species": "seven",
+   "variant": "base",
+   "name": "Seven",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "ffgmvysk1av"
+  },
+  {
+   "id": "gold-seven",
+   "species": "seven",
+   "variant": "gold",
+   "name": "Gold Seven",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "g7gmvysk1br"
+  },
+  {
+   "id": "gummy-seven",
+   "species": "seven",
+   "variant": "gummy",
+   "name": "Gummy Seven",
+   "rarity": "legendary",
+   "bg": "#952818",
+   "v": "o78mvysk1e2"
+  },
+  {
+   "id": "galaxy-seven",
+   "species": "seven",
+   "variant": "galaxy",
+   "name": "Galaxy Seven",
+   "rarity": "legendary",
+   "bg": "#4b238a",
+   "v": "isymvysk1me"
+  },
+  {
+   "id": "holofoil-seven",
+   "species": "seven",
+   "variant": "holofoil",
+   "name": "Holofoil Seven",
+   "rarity": "legendary",
+   "bg": "#7a2786",
+   "v": "kp6mvysk1ne"
+  },
+  {
+   "id": "fossilmeal",
+   "species": "fossilmeal",
+   "variant": "base",
+   "name": "Batman",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "cj0mvysk5if"
+  },
+  {
+   "id": "gold-fossilmeal",
+   "species": "fossilmeal",
+   "variant": "gold",
+   "name": "Gold Batman",
+   "rarity": "mythic",
+   "bg": "#956b18",
+   "v": "ebgmvysk5ir"
+  },
+  {
+   "id": "gummy-fossilmeal",
+   "species": "fossilmeal",
+   "variant": "gummy",
+   "name": "Gummy Batman",
+   "rarity": "mythic",
+   "bg": "#952818",
+   "v": "jbsmvysk5jf"
+  },
+  {
+   "id": "galaxy-fossilmeal",
+   "species": "fossilmeal",
+   "variant": "galaxy",
+   "name": "Galaxy Batman",
+   "rarity": "mythic",
+   "bg": "#4b238a",
+   "v": "hlmmvysk5k3"
+  },
+  {
+   "id": "holofoil-fossilmeal",
+   "species": "fossilmeal",
+   "variant": "holofoil",
+   "name": "Holofoil Batman",
+   "rarity": "mythic",
+   "bg": "#7a2786",
+   "v": "i6cmvysk5jz"
+  },
+  {
+   "id": "cube-fossilmeal",
+   "species": "fossilmeal",
+   "variant": "cube",
+   "name": "Cube Batman",
+   "rarity": "mythic",
+   "bg": "#4c2984",
+   "v": "eromvysk5jz"
+  },
+  {
+   "id": "companystargazer",
+   "species": "companystargazer",
+   "variant": "base",
+   "name": "Pollo",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "mwymvysk1pd"
+  },
+  {
+   "id": "cokeparmesan",
+   "species": "cokeparmesan",
+   "variant": "base",
+   "name": "Vini Jr.",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "g8wmvysjw60"
+  },
+  {
+   "id": "pedicureantacid",
+   "species": "pedicureantacid",
+   "variant": "base",
+   "name": "Ironmouse",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "kh0mvysk1ne"
+  },
+  {
+   "id": "fillergrunt",
+   "species": "fillergrunt",
+   "variant": "base",
+   "name": "John Wick",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "gs4mvysk5if"
+  },
+  {
+   "id": "peely",
+   "species": "peely",
+   "variant": "base",
+   "name": "Peeky Peely",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "aj8mvysk28q"
+  },
+  {
+   "id": "gold-peely",
+   "species": "peely",
+   "variant": "gold",
+   "name": "Gold Peeky Peely",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "cwkmvysk28q"
+  },
+  {
+   "id": "gummy-peely",
+   "species": "peely",
+   "variant": "gummy",
+   "name": "Gummy Peeky Peely",
+   "rarity": "legendary",
+   "bg": "#952818",
+   "v": "jyimvysk29e"
+  },
+  {
+   "id": "galaxy-peely",
+   "species": "peely",
+   "variant": "galaxy",
+   "name": "Galaxy Peeky Peely",
+   "rarity": "legendary",
+   "bg": "#4b238a",
+   "v": "g96mvysk2bl"
+  },
+  {
+   "id": "holofoil-peely",
+   "species": "peely",
+   "variant": "holofoil",
+   "name": "Holofoil Peeky Peely",
+   "rarity": "legendary",
+   "bg": "#7a2786",
+   "v": "eh4mvysk2b9"
+  },
+  {
+   "id": "llama",
+   "species": "llama",
+   "variant": "base",
+   "name": "Llama",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "htimvysk1yu"
+  },
+  {
+   "id": "gold-llama",
+   "species": "llama",
+   "variant": "gold",
+   "name": "Gold Llama",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "jqqmvysk1zp"
+  },
+  {
+   "id": "gummy-llama",
+   "species": "llama",
+   "variant": "gummy",
+   "name": "Gummy Llama",
+   "rarity": "legendary",
+   "bg": "#952818",
+   "v": "jrqmvysk20p"
+  },
+  {
+   "id": "galaxy-llama",
+   "species": "llama",
+   "variant": "galaxy",
+   "name": "Galaxy Llama",
+   "rarity": "legendary",
+   "bg": "#4b238a",
+   "v": "leimvysk228"
+  },
+  {
+   "id": "gem-llama",
+   "species": "llama",
+   "variant": "gem",
+   "name": "Gem Llama",
+   "rarity": "legendary",
+   "bg": "#32617b",
+   "v": "etcmvysk27u"
+  },
+  {
+   "id": "sonic",
+   "species": "sonic",
+   "variant": "base",
+   "name": "Sonic",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "mdymvysk2lq"
+  },
+  {
+   "id": "gold-sonic",
+   "species": "sonic",
+   "variant": "gold",
+   "name": "Gold Sonic",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "kaymvysk2ma"
+  },
+  {
+   "id": "cheatmaster-sonic",
+   "species": "sonic",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Sonic",
+   "rarity": "epic",
+   "bg": "#338825",
+   "v": "qeymvysk2mi"
+  },
+  {
+   "id": "loothacker-sonic",
+   "species": "sonic",
+   "variant": "loothacker",
+   "name": "Loot Hacker Sonic",
+   "rarity": "epic",
+   "bg": "#30218c",
+   "v": "okemvysk2o1"
+  },
+  {
+   "id": "reaper-sonic",
+   "species": "sonic",
+   "variant": "reaper",
+   "name": "Bounty Hunter Sonic",
+   "rarity": "epic",
+   "bg": "#821a94",
+   "v": "r62mvysk2nt"
+  },
+  {
+   "id": "tricktreat-sonic",
+   "species": "sonic",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Sonic",
+   "rarity": "epic",
+   "bg": "#954618",
+   "v": "rqumvysk2nx"
+  },
+  {
+   "id": "tails",
+   "species": "tails",
+   "variant": "base",
+   "name": "Tails",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "o5gmvysk2oh"
+  },
+  {
+   "id": "gold-tails",
+   "species": "tails",
+   "variant": "gold",
+   "name": "Gold Tails",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "nwmmvysk2pl"
+  },
+  {
+   "id": "cheatmaster-tails",
+   "species": "tails",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Tails",
+   "rarity": "epic",
+   "bg": "#338825",
+   "v": "rkgmvysk2pd"
+  },
+  {
+   "id": "loothacker-tails",
+   "species": "tails",
+   "variant": "loothacker",
+   "name": "Loot Hacker Tails",
+   "rarity": "epic",
+   "bg": "#30218c",
+   "v": "rfgmvysk2q8"
+  },
+  {
+   "id": "reaper-tails",
+   "species": "tails",
+   "variant": "reaper",
+   "name": "Bounty Hunter Tails",
+   "rarity": "epic",
+   "bg": "#821a94",
+   "v": "pk8mvysk2q8"
+  },
+  {
+   "id": "tricktreat-tails",
+   "species": "tails",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Tails",
+   "rarity": "epic",
+   "bg": "#954618",
+   "v": "s7mmvysk2rg"
+  },
+  {
+   "id": "shadow",
+   "species": "shadow",
+   "variant": "base",
+   "name": "Shadow",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "m2emvysk2r8"
+  },
+  {
+   "id": "gold-shadow",
+   "species": "shadow",
+   "variant": "gold",
+   "name": "Gold Shadow",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "l7emvysk2rk"
+  },
+  {
+   "id": "cheatmaster-shadow",
+   "species": "shadow",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Shadow",
+   "rarity": "epic",
+   "bg": "#338825",
+   "v": "p3imvysk2ro"
+  },
+  {
+   "id": "loothacker-shadow",
+   "species": "shadow",
+   "variant": "loothacker",
+   "name": "Loot Hacker Shadow",
+   "rarity": "epic",
+   "bg": "#30218c",
+   "v": "pq2mvysk2ss"
+  },
+  {
+   "id": "reaper-shadow",
+   "species": "shadow",
+   "variant": "reaper",
+   "name": "Bounty Hunter Shadow",
+   "rarity": "epic",
+   "bg": "#821a94",
+   "v": "piimvysk2tb"
+  },
+  {
+   "id": "tricktreat-shadow",
+   "species": "shadow",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Shadow",
+   "rarity": "epic",
+   "bg": "#954618",
+   "v": "tpamvysk2tf"
+  },
+  {
+   "id": "8bit",
+   "species": "8bit",
+   "variant": "base",
+   "name": "8-Bit",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "n4gmvysk2tj"
+  },
+  {
+   "id": "gold-8bit",
+   "species": "8bit",
+   "variant": "gold",
+   "name": "Gold 8-Bit",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "mbwmvysk2un"
+  },
+  {
+   "id": "cheatmaster-8bit",
+   "species": "8bit",
+   "variant": "cheatmaster",
+   "name": "Cheat Master 8-Bit",
+   "rarity": "rare",
+   "bg": "#338825",
+   "v": "ppamvysk2uz"
+  },
+  {
+   "id": "loothacker-8bit",
+   "species": "8bit",
+   "variant": "loothacker",
+   "name": "Loot Hacker 8-Bit",
+   "rarity": "rare",
+   "bg": "#30218c",
+   "v": "q8smvysk2un"
+  },
+  {
+   "id": "reaper-8bit",
+   "species": "8bit",
+   "variant": "reaper",
+   "name": "Bounty Hunter 8-Bit",
+   "rarity": "rare",
+   "bg": "#821a94",
+   "v": "ps6mvysk2vr"
+  },
+  {
+   "id": "tricktreat-8bit",
+   "species": "8bit",
+   "variant": "tricktreat",
+   "name": "Trick or Treat 8-Bit",
+   "rarity": "rare",
+   "bg": "#954618",
+   "v": "r7amvysk2w3"
+  },
+  {
+   "id": "jackrabbit",
+   "species": "jackrabbit",
+   "variant": "base",
+   "name": "Jackrabbit",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "kkomvysk2wf"
+  },
+  {
+   "id": "gold-jackrabbit",
+   "species": "jackrabbit",
+   "variant": "gold",
+   "name": "Gold Jackrabbit",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "knumvysk2wm"
+  },
+  {
+   "id": "cheatmaster-jackrabbit",
+   "species": "jackrabbit",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Jackrabbit",
+   "rarity": "legendary",
+   "bg": "#338825",
+   "v": "pqimvysk2xi"
+  },
+  {
+   "id": "loothacker-jackrabbit",
+   "species": "jackrabbit",
+   "variant": "loothacker",
+   "name": "Loot Hacker Jackrabbit",
+   "rarity": "legendary",
+   "bg": "#30218c",
+   "v": "nqwmvysk2xi"
+  },
+  {
+   "id": "reaper-jackrabbit",
+   "species": "jackrabbit",
+   "variant": "reaper",
+   "name": "Bounty Hunter Jackrabbit",
+   "rarity": "legendary",
+   "bg": "#821a94",
+   "v": "os0mvysk2yi"
+  },
+  {
+   "id": "tricktreat-jackrabbit",
+   "species": "jackrabbit",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Jackrabbit",
+   "rarity": "legendary",
+   "bg": "#954618",
+   "v": "r3mmvysk2y6"
+  },
+  {
+   "id": "crown",
+   "species": "crown",
+   "variant": "base",
+   "name": "Crown",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "mlwmvysk2yu"
+  },
+  {
+   "id": "gold-crown",
+   "species": "crown",
+   "variant": "gold",
+   "name": "Gold Crown",
+   "rarity": "mythic",
+   "bg": "#956b18",
+   "v": "p1emvysk2z2"
+  },
+  {
+   "id": "cheatmaster-crown",
+   "species": "crown",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Crown",
+   "rarity": "mythic",
+   "bg": "#338825",
+   "v": "pmamvysk2zt"
+  },
+  {
+   "id": "loothacker-crown",
+   "species": "crown",
+   "variant": "loothacker",
+   "name": "Loot Hacker Crown",
+   "rarity": "mythic",
+   "bg": "#30218c",
+   "v": "rmumvysk2zx"
+  },
+  {
+   "id": "reaper-crown",
+   "species": "crown",
+   "variant": "reaper",
+   "name": "Bounty Hunter Crown",
+   "rarity": "mythic",
+   "bg": "#821a94",
+   "v": "pp2mvysk34w"
+  },
+  {
+   "id": "tricktreat-crown",
+   "species": "crown",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Crown",
+   "rarity": "mythic",
+   "bg": "#954618",
+   "v": "tiomvysk34w"
+  },
+  {
+   "id": "killswitch",
+   "species": "killswitch",
+   "variant": "base",
+   "name": "Killswitch",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "jy8mvysk36z"
+  },
+  {
+   "id": "gold-killswitch",
+   "species": "killswitch",
+   "variant": "gold",
+   "name": "Gold Killswitch",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "l3cmvysk36z"
+  },
+  {
+   "id": "cheatmaster-killswitch",
+   "species": "killswitch",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Killswitch",
+   "rarity": "legendary",
+   "bg": "#338825",
+   "v": "llamvysk3fh"
+  },
+  {
+   "id": "loothacker-killswitch",
+   "species": "killswitch",
+   "variant": "loothacker",
+   "name": "Loot Hacker Killswitch",
+   "rarity": "legendary",
+   "bg": "#30218c",
+   "v": "njwmvysk3fh"
+  },
+  {
+   "id": "reaper-killswitch",
+   "species": "killswitch",
+   "variant": "reaper",
+   "name": "Bounty Hunter Killswitch",
+   "rarity": "legendary",
+   "bg": "#821a94",
+   "v": "n98mvysk3gt"
+  },
+  {
+   "id": "tricktreat-killswitch",
+   "species": "killswitch",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Killswitch",
+   "rarity": "legendary",
+   "bg": "#954618",
+   "v": "taymvysk3gt"
+  },
+  {
+   "id": "klombo",
+   "species": "klombo",
+   "variant": "base",
+   "name": "Klombo",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "pbkmvysk3nr"
+  },
+  {
+   "id": "gold-klombo",
+   "species": "klombo",
+   "variant": "gold",
+   "name": "Gold Klombo",
+   "rarity": "mythic",
+   "bg": "#956b18",
+   "v": "m66mvysk3nr"
+  },
+  {
+   "id": "cheatmaster-klombo",
+   "species": "klombo",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Klombo",
+   "rarity": "mythic",
+   "bg": "#338825",
+   "v": "qzgmvysk3pi"
+  },
+  {
+   "id": "loothacker-klombo",
+   "species": "klombo",
+   "variant": "loothacker",
+   "name": "Loot Hacker Klombo",
+   "rarity": "mythic",
+   "bg": "#30218c",
+   "v": "wimmvysk3pi"
+  },
+  {
+   "id": "reaper-klombo",
+   "species": "klombo",
+   "variant": "reaper",
+   "name": "Bounty Hunter Klombo",
+   "rarity": "mythic",
+   "bg": "#821a94",
+   "v": "t7mmvysk3x8"
+  },
+  {
+   "id": "quack-klombo",
+   "species": "klombo",
+   "variant": "quack",
+   "name": "Quack Klombo",
+   "rarity": "mythic",
+   "bg": "#2e208e",
+   "v": "w9wmvysk3x8"
+  },
+  {
+   "id": "tricktreat-klombo",
+   "species": "klombo",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Klombo",
+   "rarity": "mythic",
+   "bg": "#954618",
+   "v": "10fmmvysk3zr"
+  },
+  {
+   "id": "jonesy",
+   "species": "jonesy",
+   "variant": "base",
+   "name": "Jonesy",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "jwcmvysk2c9"
+  },
+  {
+   "id": "gold-jonesy",
+   "species": "jonesy",
+   "variant": "gold",
+   "name": "Gold Jonesy",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "k3kmvysk2ch"
+  },
+  {
+   "id": "cheatmaster-jonesy",
+   "species": "jonesy",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Jonesy",
+   "rarity": "rare",
+   "bg": "#338825",
+   "v": "kbomvysk2dg"
+  },
+  {
+   "id": "loothacker-jonesy",
+   "species": "jonesy",
+   "variant": "loothacker",
+   "name": "Loot Hacker Jonesy",
+   "rarity": "rare",
+   "bg": "#30218c",
+   "v": "mg0mvysk2dk"
+  },
+  {
+   "id": "reaper-jonesy",
+   "species": "jonesy",
+   "variant": "reaper",
+   "name": "Bounty Hunter Jonesy",
+   "rarity": "rare",
+   "bg": "#821a94",
+   "v": "n24mvysk2ek"
+  },
+  {
+   "id": "quack-jonesy",
+   "species": "jonesy",
+   "variant": "quack",
+   "name": "Quack Jonesy",
+   "rarity": "rare",
+   "bg": "#2e208e",
+   "v": "oeomvysk2fw"
+  },
+  {
+   "id": "tricktreat-jonesy",
+   "species": "jonesy",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Jonesy",
+   "rarity": "rare",
+   "bg": "#954618",
+   "v": "qzgmvysk2f4"
+  },
+  {
+   "id": "adventure",
+   "species": "adventure",
+   "variant": "base",
+   "name": "Adventure",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "nqcmvysk2fc"
+  },
+  {
+   "id": "gold-adventure",
+   "species": "adventure",
+   "variant": "gold",
+   "name": "Gold Adventure",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "nk2mvysk2gf"
+  },
+  {
+   "id": "cheatmaster-adventure",
+   "species": "adventure",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Adventure",
+   "rarity": "rare",
+   "bg": "#338825",
+   "v": "ntcmvysk2h3"
+  },
+  {
+   "id": "loothacker-adventure",
+   "species": "adventure",
+   "variant": "loothacker",
+   "name": "Loot Hacker Adventure",
+   "rarity": "rare",
+   "bg": "#30218c",
+   "v": "sacmvysk2h3"
+  },
+  {
+   "id": "reaper-adventure",
+   "species": "adventure",
+   "variant": "reaper",
+   "name": "Bounty Hunter Adventure",
+   "rarity": "rare",
+   "bg": "#821a94",
+   "v": "qfkmvysk2hr"
+  },
+  {
+   "id": "quack-adventure",
+   "species": "adventure",
+   "variant": "quack",
+   "name": "Quack Adventure",
+   "rarity": "rare",
+   "bg": "#2e208e",
+   "v": "sg8mvysk2if"
+  },
+  {
+   "id": "tricktreat-adventure",
+   "species": "adventure",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Adventure",
+   "rarity": "rare",
+   "bg": "#954618",
+   "v": "vemmvysk2j7"
+  },
+  {
+   "id": "bush",
+   "species": "bush",
+   "variant": "base",
+   "name": "Bush",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "leymvysk2in"
+  },
+  {
+   "id": "gold-bush",
+   "species": "bush",
+   "variant": "gold",
+   "name": "Gold Bush",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "luumvysk2j7"
+  },
+  {
+   "id": "cheatmaster-bush",
+   "species": "bush",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Bush",
+   "rarity": "rare",
+   "bg": "#338825",
+   "v": "nnamvysk2k6"
+  },
+  {
+   "id": "loothacker-bush",
+   "species": "bush",
+   "variant": "loothacker",
+   "name": "Loot Hacker Bush",
+   "rarity": "rare",
+   "bg": "#30218c",
+   "v": "psmmvysk2k6"
+  },
+  {
+   "id": "reaper-bush",
+   "species": "bush",
+   "variant": "reaper",
+   "name": "Bounty Hunter Bush",
+   "rarity": "rare",
+   "bg": "#821a94",
+   "v": "nemmvysk2ku"
+  },
+  {
+   "id": "quack-bush",
+   "species": "bush",
+   "variant": "quack",
+   "name": "Quack Bush",
+   "rarity": "rare",
+   "bg": "#2e208e",
+   "v": "o24mvysk2kq"
+  },
+  {
+   "id": "tricktreat-bush",
+   "species": "bush",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Bushranger",
+   "rarity": "rare",
+   "bg": "#954618",
+   "v": "qjimvysk2lu"
+  },
+  {
+   "id": "stormscout",
+   "species": "stormscout",
+   "variant": "base",
+   "name": "Storm Scout",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "n8wmvysk4la"
+  },
+  {
+   "id": "gold-stormscout",
+   "species": "stormscout",
+   "variant": "gold",
+   "name": "Gold Storm Scout",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "ngymvysk4m6"
+  },
+  {
+   "id": "cheatmaster-stormscout",
+   "species": "stormscout",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Storm Scout",
+   "rarity": "rare",
+   "bg": "#338825",
+   "v": "pdkmvysk4m2"
+  },
+  {
+   "id": "loothacker-stormscout",
+   "species": "stormscout",
+   "variant": "loothacker",
+   "name": "Loot Hacker Storm Scout",
+   "rarity": "rare",
+   "bg": "#30218c",
+   "v": "qbsmvysk4my"
+  },
+  {
+   "id": "reaper-stormscout",
+   "species": "stormscout",
+   "variant": "reaper",
+   "name": "Bounty Hunter Storm Scout",
+   "rarity": "rare",
+   "bg": "#821a94",
+   "v": "p10mvysk4n2"
+  },
+  {
+   "id": "tricktreat-stormscout",
+   "species": "stormscout",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Storm Scout",
+   "rarity": "rare",
+   "bg": "#954618",
+   "v": "tw2mvysk4ni"
+  },
+  {
+   "id": "improvedslide",
+   "species": "improvedslide",
+   "variant": "base",
+   "name": "Mega Man",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "khimvysk3yw"
+  },
+  {
+   "id": "overshield",
+   "species": "overshield",
+   "variant": "base",
+   "name": "Overshield",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "pgsmvysk4a5"
+  },
+  {
+   "id": "gold-overshield",
+   "species": "overshield",
+   "variant": "gold",
+   "name": "Gold Overshield",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "n34mvysk4a5"
+  },
+  {
+   "id": "cheatmaster-overshield",
+   "species": "overshield",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Overshield",
+   "rarity": "epic",
+   "bg": "#338825",
+   "v": "slomvysk4al"
+  },
+  {
+   "id": "loothacker-overshield",
+   "species": "overshield",
+   "variant": "loothacker",
+   "name": "Loot Hacker Overshield",
+   "rarity": "epic",
+   "bg": "#30218c",
+   "v": "rdqmvysk4al"
+  },
+  {
+   "id": "reaper-overshield",
+   "species": "overshield",
+   "variant": "reaper",
+   "name": "Bounty Hunter Overshield",
+   "rarity": "epic",
+   "bg": "#821a94",
+   "v": "vd4mvysk4c1"
+  },
+  {
+   "id": "tricktreat-overshield",
+   "species": "overshield",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Overshield",
+   "rarity": "epic",
+   "bg": "#954618",
+   "v": "rqwmvysk4cw"
+  },
+  {
+   "id": "winnerb",
+   "species": "winnerb",
+   "variant": "base",
+   "name": "X-Ray",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "frwmvysk4fg"
+  },
+  {
+   "id": "gold-winnerb",
+   "species": "winnerb",
+   "variant": "gold",
+   "name": "Gold X-Ray",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "kymmvysk4gn"
+  },
+  {
+   "id": "cheatmaster-winnerb",
+   "species": "winnerb",
+   "variant": "cheatmaster",
+   "name": "Cheat Master X-Ray",
+   "rarity": "legendary",
+   "bg": "#338825",
+   "v": "jtimvysk4h3"
+  },
+  {
+   "id": "loothacker-winnerb",
+   "species": "winnerb",
+   "variant": "loothacker",
+   "name": "Loot Hacker X-Ray",
+   "rarity": "legendary",
+   "bg": "#30218c",
+   "v": "mw6mvysk4hn"
+  },
+  {
+   "id": "reaper-winnerb",
+   "species": "winnerb",
+   "variant": "reaper",
+   "name": "Bounty Hunter X-Ray",
+   "rarity": "legendary",
+   "bg": "#821a94",
+   "v": "m3smvysk4hv"
+  },
+  {
+   "id": "tricktreat-winnerb",
+   "species": "winnerb",
+   "variant": "tricktreat",
+   "name": "Trick or Treat X-Ray",
+   "rarity": "legendary",
+   "bg": "#954618",
+   "v": "pusmvysk4iz"
+  },
+  {
+   "id": "winnerc",
+   "species": "winnerc",
+   "variant": "base",
+   "name": "Onigiri",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "cw0mvysk4ij"
+  },
+  {
+   "id": "gold-winnerc",
+   "species": "winnerc",
+   "variant": "gold",
+   "name": "Gold Onigiri",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "g16mvysk4jj"
+  },
+  {
+   "id": "cheatmaster-winnerc",
+   "species": "winnerc",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Onigiri",
+   "rarity": "rare",
+   "bg": "#338825",
+   "v": "hjamvysk4jr"
+  },
+  {
+   "id": "loothacker-winnerc",
+   "species": "winnerc",
+   "variant": "loothacker",
+   "name": "Loot Hacker Onigiri",
+   "rarity": "rare",
+   "bg": "#30218c",
+   "v": "m44mvysk4ki"
+  },
+  {
+   "id": "reaper-winnerc",
+   "species": "winnerc",
+   "variant": "reaper",
+   "name": "Bounty Hunter Onigiri",
+   "rarity": "rare",
+   "bg": "#821a94",
+   "v": "ko4mvysk4km"
+  },
+  {
+   "id": "tricktreat-winnerc",
+   "species": "winnerc",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Onigiri",
+   "rarity": "rare",
+   "bg": "#954618",
+   "v": "t10mvysk4le"
+  },
+  {
+   "id": "ghostdamage",
+   "species": "ghostdamage",
+   "variant": "base",
+   "name": "Blinky",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "fh2mvysk4o2"
+  },
+  {
+   "id": "gold-ghostdamage",
+   "species": "ghostdamage",
+   "variant": "gold",
+   "name": "Gold Blinky",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "h5omvysk4p1"
+  },
+  {
+   "id": "cheatmaster-ghostdamage",
+   "species": "ghostdamage",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Blinky",
+   "rarity": "legendary",
+   "bg": "#338825",
+   "v": "nmamvysk4ox"
+  },
+  {
+   "id": "loothacker-ghostdamage",
+   "species": "ghostdamage",
+   "variant": "loothacker",
+   "name": "Loot Hacker Blinky",
+   "rarity": "legendary",
+   "bg": "#30218c",
+   "v": "vommw07zzck"
+  },
+  {
+   "id": "reaper-ghostdamage",
+   "species": "ghostdamage",
+   "variant": "reaper",
+   "name": "Bounty Hunter Blinky",
+   "rarity": "legendary",
+   "bg": "#821a94",
+   "v": "lh4mvysk4pt"
+  },
+  {
+   "id": "tricktreat-ghostdamage",
+   "species": "ghostdamage",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Blinky",
+   "rarity": "legendary",
+   "bg": "#954618",
+   "v": "siimvysk4qh"
+  },
+  {
+   "id": "birthday",
+   "species": "birthday",
+   "variant": "base",
+   "name": "Birthday",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "yr6mvysk4vw"
+  },
+  {
+   "id": "gold-birthday",
+   "species": "birthday",
+   "variant": "gold",
+   "name": "Gold Birthday",
+   "rarity": "rare",
+   "bg": "#956b18",
+   "v": "13jomvysk4w4"
+  },
+  {
+   "id": "cheatmaster-birthday",
+   "species": "birthday",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Birthday",
+   "rarity": "rare",
+   "bg": "#338825",
+   "v": "11c0mvysk4w8"
+  },
+  {
+   "id": "loothacker-birthday",
+   "species": "birthday",
+   "variant": "loothacker",
+   "name": "Loot Hacker Birthday",
+   "rarity": "rare",
+   "bg": "#30218c",
+   "v": "151emvysk4xc"
+  },
+  {
+   "id": "reaper-birthday",
+   "species": "birthday",
+   "variant": "reaper",
+   "name": "Bounty Hunter Birthday",
+   "rarity": "rare",
+   "bg": "#821a94",
+   "v": "14fsmvysk4yv"
+  },
+  {
+   "id": "tricktreat-birthday",
+   "species": "birthday",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Birthday",
+   "rarity": "rare",
+   "bg": "#954618",
+   "v": "166kmvysk4zn"
+  },
+  {
+   "id": "increaseheals",
+   "species": "increaseheals",
+   "variant": "base",
+   "name": "Morgana",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "iemmvysk51b"
+  },
+  {
+   "id": "gold-increaseheals",
+   "species": "increaseheals",
+   "variant": "gold",
+   "name": "Gold Morgana",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "lhymvysk52u"
+  },
+  {
+   "id": "cheatmaster-increaseheals",
+   "species": "increaseheals",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Morgana",
+   "rarity": "epic",
+   "bg": "#338825",
+   "v": "mjqmvysk52u"
+  },
+  {
+   "id": "loothacker-increaseheals",
+   "species": "increaseheals",
+   "variant": "loothacker",
+   "name": "Loot Hacker Morgana",
+   "rarity": "epic",
+   "bg": "#30218c",
+   "v": "tvsmvysk53e"
+  },
+  {
+   "id": "reaper-increaseheals",
+   "species": "increaseheals",
+   "variant": "reaper",
+   "name": "Bounty Hunter Morgana",
+   "rarity": "epic",
+   "bg": "#821a94",
+   "v": "od0mvysk53i"
+  },
+  {
+   "id": "tricktreat-increaseheals",
+   "species": "increaseheals",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Morgana",
+   "rarity": "epic",
+   "bg": "#954618",
+   "v": "t6ymvysk54q"
+  },
+  {
+   "id": "bodyslam",
+   "species": "bodyslam",
+   "variant": "base",
+   "name": "Crash Bandicoot",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "ivwmvysk4xs"
+  },
+  {
+   "id": "gold-bodyslam",
+   "species": "bodyslam",
+   "variant": "gold",
+   "name": "Gold Crash Bandicoot",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "olsmvysk4yz"
+  },
+  {
+   "id": "cheatmaster-bodyslam",
+   "species": "bodyslam",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Crash Bandicoot",
+   "rarity": "legendary",
+   "bg": "#338825",
+   "v": "kgkmvysk4zr"
+  },
+  {
+   "id": "loothacker-bodyslam",
+   "species": "bodyslam",
+   "variant": "loothacker",
+   "name": "Loot Hacker Crash Bandicoot",
+   "rarity": "legendary",
+   "bg": "#30218c",
+   "v": "rcemvysk513"
+  },
+  {
+   "id": "reaper-bodyslam",
+   "species": "bodyslam",
+   "variant": "reaper",
+   "name": "Bounty Hunter Crash Bandicoot",
+   "rarity": "legendary",
+   "bg": "#821a94",
+   "v": "ra2mvysk51f"
+  },
+  {
+   "id": "tricktreat-bodyslam",
+   "species": "bodyslam",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Crash Bandicoot",
+   "rarity": "legendary",
+   "bg": "#954618",
+   "v": "qpamvysk51f"
+  },
+  {
+   "id": "winnera",
+   "species": "winnera",
+   "variant": "base",
+   "name": "Pond",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "gcamvysk4f0"
+  },
+  {
+   "id": "gold-winnera",
+   "species": "winnera",
+   "variant": "gold",
+   "name": "Gold Pond",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "gn6mvysk4c4"
+  },
+  {
+   "id": "cheatmaster-winnera",
+   "species": "winnera",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Pond",
+   "rarity": "epic",
+   "bg": "#338825",
+   "v": "n42mvysk4dk"
+  },
+  {
+   "id": "loothacker-winnera",
+   "species": "winnera",
+   "variant": "loothacker",
+   "name": "Loot Hacker Pond",
+   "rarity": "epic",
+   "bg": "#30218c",
+   "v": "pl2mvysk4dk"
+  },
+  {
+   "id": "reaper-winnera",
+   "species": "winnera",
+   "variant": "reaper",
+   "name": "Bounty Hunter Pond",
+   "rarity": "epic",
+   "bg": "#821a94",
+   "v": "nbmmvysk4f8"
+  },
+  {
+   "id": "tricktreat-winnera",
+   "species": "winnera",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Pond",
+   "rarity": "epic",
+   "bg": "#954618",
+   "v": "qcomvysk4f0"
+  },
+  {
+   "id": "phasedash",
+   "species": "phasedash",
+   "variant": "base",
+   "name": "Spooky Dash",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "k6emvysk54i"
+  },
+  {
+   "id": "gold-phasedash",
+   "species": "phasedash",
+   "variant": "gold",
+   "name": "Gold Spooky Dash",
+   "rarity": "mythic",
+   "bg": "#956b18",
+   "v": "rawmvysk55a"
+  },
+  {
+   "id": "cheatmaster-phasedash",
+   "species": "phasedash",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Spooky Dash",
+   "rarity": "mythic",
+   "bg": "#338825",
+   "v": "ocmmvysk54y"
+  },
+  {
+   "id": "loothacker-phasedash",
+   "species": "phasedash",
+   "variant": "loothacker",
+   "name": "Loot Hacker Spooky Dash",
+   "rarity": "mythic",
+   "bg": "#30218c",
+   "v": "wu0mvysk56a"
+  },
+  {
+   "id": "reaper-phasedash",
+   "species": "phasedash",
+   "variant": "reaper",
+   "name": "Bounty Hunter Spooky Dash",
+   "rarity": "mythic",
+   "bg": "#821a94",
+   "v": "swgmvysk56e"
+  },
+  {
+   "id": "quack-phasedash",
+   "species": "phasedash",
+   "variant": "quack",
+   "name": "Quack Spooky Dash",
+   "rarity": "mythic",
+   "bg": "#2e208e",
+   "v": "tr8mvysk56m"
+  },
+  {
+   "id": "tricktreat-phasedash",
+   "species": "phasedash",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Spooky Dash",
+   "rarity": "mythic",
+   "bg": "#954618",
+   "v": "r4qmvysk57p"
+  },
+  {
+   "id": "winnerd",
+   "species": "winnerd",
+   "variant": "base",
+   "name": "Dumpster Dive",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "jpemvysk4sx"
+  },
+  {
+   "id": "gold-winnerd",
+   "species": "winnerd",
+   "variant": "gold",
+   "name": "Gold Dumpster Dive",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "q5cmvysk4rp"
+  },
+  {
+   "id": "cheatmaster-winnerd",
+   "species": "winnerd",
+   "variant": "cheatmaster",
+   "name": "Cheat Master Dumpster Dive",
+   "rarity": "epic",
+   "bg": "#338825",
+   "v": "oe0mvysk4rp"
+  },
+  {
+   "id": "loothacker-winnerd",
+   "species": "winnerd",
+   "variant": "loothacker",
+   "name": "Loot Hacker Dumpster Dive",
+   "rarity": "epic",
+   "bg": "#30218c",
+   "v": "tcumvysk4t1"
+  },
+  {
+   "id": "reaper-winnerd",
+   "species": "winnerd",
+   "variant": "reaper",
+   "name": "Bounty Hunter Dumpster Dive",
+   "rarity": "epic",
+   "bg": "#821a94",
+   "v": "p8mmvysk4tk"
+  },
+  {
+   "id": "tricktreat-winnerd",
+   "species": "winnerd",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Dumpster Dive",
+   "rarity": "epic",
+   "bg": "#954618",
+   "v": "v9wmvysk4tk"
+  },
+  {
+   "id": "increasedmelee",
+   "species": "increasedmelee",
+   "variant": "base",
+   "name": "The Deer",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "p2kmvysk589"
+  },
+  {
+   "id": "gold-increasedmelee",
+   "species": "increasedmelee",
+   "variant": "gold",
+   "name": "Gold The Deer",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "u0wmvysk589"
+  },
+  {
+   "id": "cheatmaster-increasedmelee",
+   "species": "increasedmelee",
+   "variant": "cheatmaster",
+   "name": "Cheatmaster The Deer",
+   "rarity": "legendary",
+   "bg": "#338825",
+   "v": "qyemw0800h3"
+  },
+  {
+   "id": "loothacker-increasedmelee",
+   "species": "increasedmelee",
+   "variant": "loothacker",
+   "name": "Loot Hacker The Deer",
+   "rarity": "legendary",
+   "bg": "#30218c",
+   "v": "11hymvysk59h"
+  },
+  {
+   "id": "reaper-increasedmelee",
+   "species": "increasedmelee",
+   "variant": "reaper",
+   "name": "Bounty Hunter The Deer",
+   "rarity": "legendary",
+   "bg": "#821a94",
+   "v": "soymvysk59x"
+  },
+  {
+   "id": "tricktreat-increasedmelee",
+   "species": "increasedmelee",
+   "variant": "tricktreat",
+   "name": "Trick or Treat The Deer",
+   "rarity": "legendary",
+   "bg": "#954618",
+   "v": "utomvysk59x"
+  },
+  {
+   "id": "healthsiphon",
+   "species": "healthsiphon",
+   "variant": "base",
+   "name": "Vampire",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "m8smvysk5a9"
+  },
+  {
+   "id": "gold-healthsiphon",
+   "species": "healthsiphon",
+   "variant": "gold",
+   "name": "Gold Vampire",
+   "rarity": "legendary",
+   "bg": "#956b18",
+   "v": "rnimvysk5b1"
+  },
+  {
+   "id": "cheatmaster-healthsiphon",
+   "species": "healthsiphon",
+   "variant": "cheatmaster",
+   "name": "Cheatmaster Vampire",
+   "rarity": "legendary",
+   "bg": "#338825",
+   "v": "q1qmvysk5c5"
+  },
+  {
+   "id": "loothacker-healthsiphon",
+   "species": "healthsiphon",
+   "variant": "loothacker",
+   "name": "Loot Hacker Vampire",
+   "rarity": "legendary",
+   "bg": "#30218c",
+   "v": "ytomvysk5bl"
+  },
+  {
+   "id": "reaper-healthsiphon",
+   "species": "healthsiphon",
+   "variant": "reaper",
+   "name": "Bounty Hunter Vampire",
+   "rarity": "legendary",
+   "bg": "#821a94",
+   "v": "vtymvysk5c5"
+  },
+  {
+   "id": "tricktreat-healthsiphon",
+   "species": "healthsiphon",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Vampire",
+   "rarity": "legendary",
+   "bg": "#954618",
+   "v": "rt8mvysk5d0"
+  },
+  {
+   "id": "winnere",
+   "species": "winnere",
+   "variant": "base",
+   "name": "Honey",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "gm8mvysk5d4"
+  },
+  {
+   "id": "gold-winnere",
+   "species": "winnere",
+   "variant": "gold",
+   "name": "Gold Honey",
+   "rarity": "epic",
+   "bg": "#956b18",
+   "v": "e6emvysk5dw"
+  },
+  {
+   "id": "cheatmaster-winnere",
+   "species": "winnere",
+   "variant": "cheatmaster",
+   "name": "Cheatmaster Honey",
+   "rarity": "epic",
+   "bg": "#338825",
+   "v": "jkimvysk5ds"
+  },
+  {
+   "id": "loothacker-winnere",
+   "species": "winnere",
+   "variant": "loothacker",
+   "name": "Loot Hacker Honey",
+   "rarity": "epic",
+   "bg": "#30218c",
+   "v": "s8ymvysk5eo"
+  },
+  {
+   "id": "reaper-winnere",
+   "species": "winnere",
+   "variant": "reaper",
+   "name": "Bounty Hunter Honey",
+   "rarity": "epic",
+   "bg": "#821a94",
+   "v": "mf4mvysk5f4"
+  },
+  {
+   "id": "tricktreat-winnere",
+   "species": "winnere",
+   "variant": "tricktreat",
+   "name": "Trick or Treat Honey",
+   "rarity": "epic",
+   "bg": "#954618",
+   "v": "oigmvysk5fg"
+  },
+  {
+   "id": "cargolying",
+   "species": "cargolying",
+   "variant": "base",
+   "name": "One Wish Willow",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "i8mmvysk5fc"
+  },
+  {
+   "id": "gold-cargolying",
+   "species": "cargolying",
+   "variant": "gold",
+   "name": "Gold One Wish Willow",
+   "rarity": "mythic",
+   "bg": "#956b18",
+   "v": "lh6mvysk5g8"
+  },
+  {
+   "id": "cheatmaster-cargolying",
+   "species": "cargolying",
+   "variant": "cheatmaster",
+   "name": "Cheatmaster One Wish Willow",
+   "rarity": "mythic",
+   "bg": "#338825",
+   "v": "opsmvysk5h0"
+  },
+  {
+   "id": "loothacker-cargolying",
+   "species": "cargolying",
+   "variant": "loothacker",
+   "name": "Loot Hacker One Wish Willow",
+   "rarity": "mythic",
+   "bg": "#30218c",
+   "v": "ro4mvysk5gw"
+  },
+  {
+   "id": "reaper-cargolying",
+   "species": "cargolying",
+   "variant": "reaper",
+   "name": "Bounty Hunter One Wish Willow",
+   "rarity": "mythic",
+   "bg": "#821a94",
+   "v": "lksmvysk5h0"
+  },
+  {
+   "id": "tricktreat-cargolying",
+   "species": "cargolying",
+   "variant": "tricktreat",
+   "name": "Trick or Treat One Wish Willow",
+   "rarity": "mythic",
+   "bg": "#954618",
+   "v": "o94mvysk5hz"
+  },
+  {
+   "id": "peelybones",
+   "species": "peelybones",
+   "variant": "base",
+   "name": "Halfpeel'd",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "fnmmvy9j7y9"
+  },
+  {
+   "id": "cursed-peelybones",
+   "species": "peelybones",
+   "variant": "cursed",
+   "name": "Cursed Halfpeel'd",
+   "rarity": "rare",
+   "bg": "#844d29",
+   "v": "g6ymvy9j7yd"
+  },
+  {
+   "id": "jeweled-peelybones",
+   "species": "peelybones",
+   "variant": "jeweled",
+   "name": "Fortune Halfpeel'd",
+   "rarity": "rare",
+   "bg": "#883126",
+   "v": "ltkmvy9j7x5"
+  },
+  {
+   "id": "liquidgold-peelybones",
+   "species": "peelybones",
+   "variant": "liquidgold",
+   "name": "Gold Halfpeel'd",
+   "rarity": "rare",
+   "bg": "#92681c",
+   "v": "lgumxbdja9f"
+  },
+  {
+   "id": "parrot",
+   "species": "parrot",
+   "variant": "base",
+   "name": "Re-Pete",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "j0amvy9j815"
+  },
+  {
+   "id": "cursed-parrot",
+   "species": "parrot",
+   "variant": "cursed",
+   "name": "Cursed Re-Pete",
+   "rarity": "rare",
+   "bg": "#844d29",
+   "v": "n9imvy9j841"
+  },
+  {
+   "id": "jeweled-parrot",
+   "species": "parrot",
+   "variant": "jeweled",
+   "name": "Fortune Re-Pete",
+   "rarity": "rare",
+   "bg": "#883126",
+   "v": "mikmvy9j865"
+  },
+  {
+   "id": "liquidgold-parrot",
+   "species": "parrot",
+   "variant": "liquidgold",
+   "name": "Gold Re-Pete",
+   "rarity": "rare",
+   "bg": "#92681c",
+   "v": "okamweiokm5"
+  },
+  {
+   "id": "barreloffish",
+   "species": "barreloffish",
+   "variant": "base",
+   "name": "Barry O'Fish",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "nk0mvy9j841"
+  },
+  {
+   "id": "cursed-barreloffish",
+   "species": "barreloffish",
+   "variant": "cursed",
+   "name": "Cursed Barry O'Fish",
+   "rarity": "rare",
+   "bg": "#844d29",
+   "v": "n9smvy9j88t"
+  },
+  {
+   "id": "jeweled-barreloffish",
+   "species": "barreloffish",
+   "variant": "jeweled",
+   "name": "Fortune Barry O'Fish",
+   "rarity": "rare",
+   "bg": "#883126",
+   "v": "pvcmvy9j8bt"
+  },
+  {
+   "id": "liquidgold-barreloffish",
+   "species": "barreloffish",
+   "variant": "liquidgold",
+   "name": "Gold Barry O'Fish",
+   "rarity": "rare",
+   "bg": "#92681c",
+   "v": "t6amweioksh"
+  },
+  {
+   "id": "compass",
+   "species": "compass",
+   "variant": "base",
+   "name": "Wayfinder",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "mk8mvy9j8ah"
+  },
+  {
+   "id": "cursed-compass",
+   "species": "compass",
+   "variant": "cursed",
+   "name": "Cursed Wayfinder",
+   "rarity": "rare",
+   "bg": "#844d29",
+   "v": "m38mvy9j8cd"
+  },
+  {
+   "id": "jeweled-compass",
+   "species": "compass",
+   "variant": "jeweled",
+   "name": "Fortune Wayfinder",
+   "rarity": "rare",
+   "bg": "#883126",
+   "v": "qiumvy9j8eh"
+  },
+  {
+   "id": "liquidgold-compass",
+   "species": "compass",
+   "variant": "liquidgold",
+   "name": "Gold Wayfinder",
+   "rarity": "rare",
+   "bg": "#92681c",
+   "v": "r2imweioknh"
+  },
+  {
+   "id": "treasurechest",
+   "species": "treasurechest",
+   "variant": "base",
+   "name": "Chester",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "n8ymvy9j8ih"
+  },
+  {
+   "id": "cursed-treasurechest",
+   "species": "treasurechest",
+   "variant": "cursed",
+   "name": "Cursed Chester",
+   "rarity": "epic",
+   "bg": "#844d29",
+   "v": "nacmvy9j8ht"
+  },
+  {
+   "id": "jeweled-treasurechest",
+   "species": "treasurechest",
+   "variant": "jeweled",
+   "name": "Fortune Chester",
+   "rarity": "epic",
+   "bg": "#883126",
+   "v": "t7gmvy9j8it"
+  },
+  {
+   "id": "liquidgold-treasurechest",
+   "species": "treasurechest",
+   "variant": "liquidgold",
+   "name": "Gold Chester",
+   "rarity": "epic",
+   "bg": "#92681c",
+   "v": "xa2mweiokpl"
+  },
+  {
+   "id": "unbotheredfish",
+   "species": "unbotheredfish",
+   "variant": "base",
+   "name": "Kelper",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "g7kmvy9j8jd"
+  },
+  {
+   "id": "cursed-unbotheredfish",
+   "species": "unbotheredfish",
+   "variant": "cursed",
+   "name": "Cursed Kelper",
+   "rarity": "epic",
+   "bg": "#844d29",
+   "v": "gr8mvy9j8o5"
+  },
+  {
+   "id": "jeweled-unbotheredfish",
+   "species": "unbotheredfish",
+   "variant": "jeweled",
+   "name": "Fortune Kelper",
+   "rarity": "epic",
+   "bg": "#883126",
+   "v": "nywmvy9j8ph"
+  },
+  {
+   "id": "liquidgold-unbotheredfish",
+   "species": "unbotheredfish",
+   "variant": "liquidgold",
+   "name": "Gold Kelper",
+   "rarity": "epic",
+   "bg": "#92681c",
+   "v": "nz6mweiokrt"
+  },
+  {
+   "id": "treasuremap",
+   "species": "treasuremap",
+   "variant": "base",
+   "name": "Exmarks",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "it4mvy9j8ph"
+  },
+  {
+   "id": "cursed-treasuremap",
+   "species": "treasuremap",
+   "variant": "cursed",
+   "name": "Cursed Exmarks",
+   "rarity": "epic",
+   "bg": "#844d29",
+   "v": "m6cmvy9j8pl"
+  },
+  {
+   "id": "jeweled-treasuremap",
+   "species": "treasuremap",
+   "variant": "jeweled",
+   "name": "Fortune Exmarks",
+   "rarity": "epic",
+   "bg": "#883126",
+   "v": "olymvy9j8tt"
+  },
+  {
+   "id": "liquidgold-treasuremap",
+   "species": "treasuremap",
+   "variant": "liquidgold",
+   "name": "Gold Exmarks",
+   "rarity": "epic",
+   "bg": "#92681c",
+   "v": "rhamweiokrx"
+  },
+  {
+   "id": "squibbly",
+   "species": "squibbly",
+   "variant": "base",
+   "name": "Lil' Squibbly",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "juymvy9j8uh"
+  },
+  {
+   "id": "cursed-squibbly",
+   "species": "squibbly",
+   "variant": "cursed",
+   "name": "Cursed Lil' Squibbly",
+   "rarity": "epic",
+   "bg": "#844d29",
+   "v": "kg6mvy9j8ut"
+  },
+  {
+   "id": "jeweled-squibbly",
+   "species": "squibbly",
+   "variant": "jeweled",
+   "name": "Fortune Lil' Squibbly",
+   "rarity": "epic",
+   "bg": "#883126",
+   "v": "p70mvy9j8uh"
+  },
+  {
+   "id": "liquidgold-squibbly",
+   "species": "squibbly",
+   "variant": "liquidgold",
+   "name": "Gold Lil' Squibbly",
+   "rarity": "epic",
+   "bg": "#92681c",
+   "v": "t0kmxbdjbly"
+  },
+  {
+   "id": "feedjet",
+   "species": "feedjet",
+   "variant": "base",
+   "name": "Transponder Snail",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "hdymvy9j909"
+  },
+  {
+   "id": "playmakerbrewery",
+   "species": "playmakerbrewery",
+   "variant": "base",
+   "name": "Lil' Flacko",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "eiomvy9j8yx"
+  },
+  {
+   "id": "cursed-playmakerbrewery",
+   "species": "playmakerbrewery",
+   "variant": "cursed",
+   "name": "Cursed Lil' Flacko",
+   "rarity": "legendary",
+   "bg": "#844d29",
+   "v": "fnwmvy9j8z9"
+  },
+  {
+   "id": "jeweled-playmakerbrewery",
+   "species": "playmakerbrewery",
+   "variant": "jeweled",
+   "name": "Fortune Lil' Flacko",
+   "rarity": "legendary",
+   "bg": "#883126",
+   "v": "ncumvy9j909"
+  },
+  {
+   "id": "liquidgold-playmakerbrewery",
+   "species": "playmakerbrewery",
+   "variant": "liquidgold",
+   "name": "Gold Lil' Flacko",
+   "rarity": "legendary",
+   "bg": "#92681c",
+   "v": "ng0mweiol0x"
+  },
+  {
+   "id": "rookgecko",
+   "species": "rookgecko",
+   "variant": "base",
+   "name": "Lil' Uzi Vert Jr.",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "imwmvy9j93p"
+  },
+  {
+   "id": "cursed-rookgecko",
+   "species": "rookgecko",
+   "variant": "cursed",
+   "name": "Cursed Lil' Uzi Vert Jr.",
+   "rarity": "legendary",
+   "bg": "#844d29",
+   "v": "jyqmvy9j945"
+  },
+  {
+   "id": "jeweled-rookgecko",
+   "species": "rookgecko",
+   "variant": "jeweled",
+   "name": "Fortune Lil' Uzi Vert Jr.",
+   "rarity": "legendary",
+   "bg": "#883126",
+   "v": "nhemvy9j94h"
+  },
+  {
+   "id": "liquidgold-rookgecko",
+   "species": "rookgecko",
+   "variant": "liquidgold",
+   "name": "Gold Lil' Uzi Vert Jr.",
+   "rarity": "legendary",
+   "bg": "#92681c",
+   "v": "qf0mweiol2p"
+  },
+  {
+   "id": "coinpile",
+   "species": "coinpile",
+   "variant": "base",
+   "name": "Plundarrgh",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "mtwmvy9j9ad"
+  },
+  {
+   "id": "cursed-coinpile",
+   "species": "coinpile",
+   "variant": "cursed",
+   "name": "Cursed Plundarrgh",
+   "rarity": "mythic",
+   "bg": "#844d29",
+   "v": "qg4mvy9j9a9"
+  },
+  {
+   "id": "jeweled-coinpile",
+   "species": "coinpile",
+   "variant": "jeweled",
+   "name": "Fortune Plundarrgh",
+   "rarity": "mythic",
+   "bg": "#883126",
+   "v": "s14mvy9j985"
+  },
+  {
+   "id": "liquidgold-coinpile",
+   "species": "coinpile",
+   "variant": "liquidgold",
+   "name": "Gold Plundarrgh",
+   "rarity": "mythic",
+   "bg": "#92681c",
+   "v": "tr4mweiol6t"
+  },
+  {
+   "id": "starlight",
+   "species": "starlight",
+   "variant": "base",
+   "name": "Sweet Dreams",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "f38mvy9j98d"
+  },
+  {
+   "id": "piratecalamari",
+   "species": "piratecalamari",
+   "variant": "base",
+   "name": "Squiplash",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "h90mweiokwx"
+  },
+  {
+   "id": "cursed-piratecalamari",
+   "species": "piratecalamari",
+   "variant": "cursed",
+   "name": "Cursed Squiplash",
+   "rarity": "epic",
+   "bg": "#844d29",
+   "v": "inimxbdjcri"
+  },
+  {
+   "id": "jeweled-piratecalamari",
+   "species": "piratecalamari",
+   "variant": "jeweled",
+   "name": "Fortune Squiplash",
+   "rarity": "epic",
+   "bg": "#883126",
+   "v": "qj2mxbdjcri"
+  },
+  {
+   "id": "liquidgold-piratecalamari",
+   "species": "piratecalamari",
+   "variant": "liquidgold",
+   "name": "Gold Squiplash",
+   "rarity": "epic",
+   "bg": "#92681c",
+   "v": "s36mxbdjct9"
+  },
+  {
+   "id": "whitetiger",
+   "species": "whitetiger",
+   "variant": "base",
+   "name": "Sir Oscar the Second",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "m5kmweiol1t"
+  },
+  {
+   "id": "cursed-whitetiger",
+   "species": "whitetiger",
+   "variant": "cursed",
+   "name": "Cursed Sir Oscar the Second",
+   "rarity": "legendary",
+   "bg": "#844d29",
+   "v": "pugmxbdjcx8"
+  },
+  {
+   "id": "jeweled-whitetiger",
+   "species": "whitetiger",
+   "variant": "jeweled",
+   "name": "Fortune Sir Oscar the Second",
+   "rarity": "legendary",
+   "bg": "#883126",
+   "v": "powmxbdjdau"
+  },
+  {
+   "id": "liquidgold-whitetiger",
+   "species": "whitetiger",
+   "variant": "liquidgold",
+   "name": "Gold Sir Oscar the Second",
+   "rarity": "legendary",
+   "bg": "#92681c",
+   "v": "uvomxbdjdau"
+  },
+  {
+   "id": "daffodilchurn",
+   "species": "daffodilchurn",
+   "variant": "base",
+   "name": "Mini Miku",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "l6qmxbdjdce"
+  },
+  {
+   "id": "cursed-daffodilchurn",
+   "species": "daffodilchurn",
+   "variant": "cursed",
+   "name": "Cursed Mini Miku",
+   "rarity": "mythic",
+   "bg": "#844d29",
+   "v": "pbumxbdjdf9"
+  },
+  {
+   "id": "jeweled-daffodilchurn",
+   "species": "daffodilchurn",
+   "variant": "jeweled",
+   "name": "Fortune Mini Miku",
+   "rarity": "mythic",
+   "bg": "#883126",
+   "v": "tkymxbdjdv3"
+  },
+  {
+   "id": "liquidgold-daffodilchurn",
+   "species": "daffodilchurn",
+   "variant": "liquidgold",
+   "name": "Gold Mini Miku",
+   "rarity": "mythic",
+   "bg": "#92681c",
+   "v": "xwamxbdjdv3"
+  },
+  {
+   "id": "yortmelee",
+   "species": "yortmelee",
+   "variant": "base",
+   "name": "Zee",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "l1amxbdjdwy"
+  },
+  {
+   "id": "nox",
+   "species": "nox",
+   "variant": "base",
+   "name": "Nox",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "jz2mxaxmxs6"
+  },
+  {
+   "id": "i-nox",
+   "species": "nox",
+   "variant": "i",
+   "name": "Infinite Nox",
+   "rarity": "legendary",
+   "bg": "#186795",
+   "v": "kcimxaxmxte"
+  },
+  {
+   "id": "special-nox",
+   "species": "nox",
+   "variant": "special",
+   "name": "Nox (Out of Time)",
+   "rarity": "legendary",
+   "bg": "#231895",
+   "v": "ho6mxaxmxsi"
+  },
+  {
+   "id": "bookwyrm",
+   "species": "bookwyrm",
+   "variant": "base",
+   "name": "Specks",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "ldamxaxmxt6"
+  },
+  {
+   "id": "i-bookwyrm",
+   "species": "bookwyrm",
+   "variant": "i",
+   "name": "Infinite Specks",
+   "rarity": "rare",
+   "bg": "#186795",
+   "v": "mqimxaxmy3i",
+   "how": "Drops from Infinite Sprite Chests once you reach Infinite Level 1."
+  },
+  {
+   "id": "triage",
+   "species": "triage",
+   "variant": "base",
+   "name": "Stitchup",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "fjymxaxmxyq"
+  },
+  {
+   "id": "i-triage",
+   "species": "triage",
+   "variant": "i",
+   "name": "Infinite Stitchup",
+   "rarity": "rare",
+   "bg": "#186795",
+   "v": "jpcmxaxmxzm",
+   "how": "Drops from Infinite Sprite Chests once you reach Infinite Level 1."
+  },
+  {
+   "id": "motorhead",
+   "species": "motorhead",
+   "variant": "base",
+   "name": "Fixem",
+   "rarity": "rare",
+   "bg": "#104172",
+   "v": "igumxaxmxxm"
+  },
+  {
+   "id": "i-motorhead",
+   "species": "motorhead",
+   "variant": "i",
+   "name": "Infinite Fixem",
+   "rarity": "rare",
+   "bg": "#186795",
+   "v": "jckmxaxmy4a",
+   "how": "Drops from Infinite Sprite Chests once you reach Infinite Level 2."
+  },
+  {
+   "id": "burdee",
+   "species": "burdee",
+   "variant": "base",
+   "name": "Burdie",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "c4kmxaxmy3q"
+  },
+  {
+   "id": "i-burdee",
+   "species": "burdee",
+   "variant": "i",
+   "name": "Infinite Burdie",
+   "rarity": "epic",
+   "bg": "#186795",
+   "v": "h0imxaxmy3i",
+   "how": "Drops from Infinite Sprite Chests once you reach Infinite Level 3."
+  },
+  {
+   "id": "knight",
+   "species": "knight",
+   "variant": "base",
+   "name": "Maddival",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "j4cmxaxmy8e"
+  },
+  {
+   "id": "i-knight",
+   "species": "knight",
+   "variant": "i",
+   "name": "Infinite Maddival",
+   "rarity": "epic",
+   "bg": "#186795",
+   "v": "o2kmxaxmyau",
+   "how": "Drops from Infinite Sprite Chests once you reach Infinite Level 5."
+  },
+  {
+   "id": "forageable",
+   "species": "forageable",
+   "variant": "base",
+   "name": "Durrry",
+   "rarity": "epic",
+   "bg": "#4d1565",
+   "v": "i68mxaxmy8y"
+  },
+  {
+   "id": "i-forageable",
+   "species": "forageable",
+   "variant": "i",
+   "name": "Infinite Durrry",
+   "rarity": "epic",
+   "bg": "#186795",
+   "v": "mi4mxaxmy9i",
+   "how": "Drops from Infinite Sprite Chests once you reach Infinite Level 4."
+  },
+  {
+   "id": "commando",
+   "species": "commando",
+   "variant": "base",
+   "name": "Cammo",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "iyumxaxmyde"
+  },
+  {
+   "id": "i-commando",
+   "species": "commando",
+   "variant": "i",
+   "name": "Infinite Cammo",
+   "rarity": "legendary",
+   "bg": "#186795",
+   "v": "o1ymxaxmyd6",
+   "how": "Drops from Infinite Sprite Chests once you reach Infinite Level 6."
+  },
+  {
+   "id": "assassin",
+   "species": "assassin",
+   "variant": "base",
+   "name": "Dirk",
+   "rarity": "legendary",
+   "bg": "#733d0a",
+   "v": "jkomxaxmyfq"
+  },
+  {
+   "id": "i-assassin",
+   "species": "assassin",
+   "variant": "i",
+   "name": "Infinite Dirk",
+   "rarity": "legendary",
+   "bg": "#186795",
+   "v": "obamxaxmyg2",
+   "how": "Drops from Infinite Sprite Chests once you reach Infinite Level 7."
+  },
+  {
+   "id": "infinity",
+   "species": "infinity",
+   "variant": "base",
+   "name": "Fin",
+   "rarity": "mythic",
+   "bg": "#8f7e3a",
+   "v": "fyimxaxmyim"
+  },
+  {
+   "id": "i-infinity",
+   "species": "infinity",
+   "variant": "i",
+   "name": "Infinite Fin",
+   "rarity": "mythic",
+   "bg": "#186795",
+   "v": "hyumxaxmyia",
+   "how": "Drops from Infinite Sprite Chests once you reach Infinite Level 10."
+  }
+ ],
+ "inGame": [
+  "water",
+  "gold-water",
+  "gummy-water",
+  "galaxy-water",
+  "gem-water",
+  "holofoil-water",
+  "quack-water",
+  "ghost",
+  "gold-ghost",
+  "gummy-ghost",
+  "galaxy-ghost",
+  "holofoil-ghost",
+  "peely",
+  "gold-peely",
+  "gummy-peely",
+  "galaxy-peely",
+  "holofoil-peely",
+  "nox",
+  "i-nox",
+  "special-nox",
+  "bookwyrm",
+  "i-bookwyrm",
+  "triage",
+  "i-triage",
+  "motorhead",
+  "i-motorhead",
+  "burdee",
+  "i-burdee",
+  "knight",
+  "i-knight",
+  "forageable",
+  "i-forageable",
+  "commando",
+  "i-commando",
+  "assassin",
+  "i-assassin",
+  "infinity",
+  "i-infinity"
+ ],
+ "calendar": [
+  {
+   "date": "2026-12-12T19:00:00.000Z",
+   "parts": [
+    {
+     "text": "Seven, Aura, Air and Zero Point come back from the vault",
+     "species": [
+      "seven",
+      "aura",
+      "air",
+      "zeropoint"
+     ],
+     "mystery": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17T07:00:00.000Z",
+   "parts": [
+    {
+     "text": "4 new sprites",
+     "species": [],
+     "mystery": 4
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24T15:00:00.000Z",
+   "parts": [
+    {
+     "text": "1 new variant",
+     "species": [],
+     "mystery": 1
+    }
+   ]
+  },
+  {
+   "date": "2027-01-08T07:00:00.000Z",
+   "parts": [
+    {
+     "text": "Jackrabbit, Klombo, 8-Bit, X-Ray, Onigiri, Pond and Honey come back from the vault",
+     "species": [
+      "jackrabbit",
+      "klombo",
+      "8bit",
+      "winnerb",
+      "winnerc",
+      "winnera",
+      "winnere"
+     ],
+     "mystery": 0
+    },
+    {
+     "text": "3 new sprites",
+     "species": [],
+     "mystery": 3
+    },
+    {
+     "text": "Ghost, Water and Peeky Peely leave the game",
+     "species": [
+      "ghost",
+      "water",
+      "peely"
+     ],
+     "mystery": 0,
+     "leave": true
+    }
+   ]
+  },
+  {
+   "date": "2027-01-14T15:00:00.000Z",
+   "parts": [
+    {
+     "text": "1 new variant",
+     "species": [],
+     "mystery": 1
+    }
+   ]
+  },
+  {
+   "date": "2027-01-21T07:00:00.000Z",
+   "parts": [
+    {
+     "text": "2 new sprites",
+     "species": [],
+     "mystery": 2
+    }
+   ]
+  },
+  {
+   "date": "2027-02-04T07:00:00.000Z",
+   "parts": [
+    {
+     "text": "Sweet Dreams, Lil' Squibbly, Barry O'Fish, Chester and Halfpeel'd come back from the vault",
+     "species": [
+      "starlight",
+      "squibbly",
+      "barreloffish",
+      "treasurechest",
+      "peelybones"
+     ],
+     "mystery": 0
+    }
+   ]
+  },
+  {
+   "date": "2027-02-11T15:00:00.000Z",
+   "parts": [
+    {
+     "text": "1 new variant",
+     "species": [],
+     "mystery": 1
+    }
+   ]
+  },
+  {
+   "date": "2027-02-18T07:00:00.000Z",
+   "parts": [
+    {
+     "text": "Zee comes back from the vault",
+     "species": [
+      "yortmelee"
+     ],
+     "mystery": 0
+    },
+    {
+     "text": "1 new sprite",
+     "species": [],
+     "mystery": 1
+    }
+   ]
+  }
+ ],
+ "mastery": {
+  "total": 36,
+  "rewards": [
+   "2 Portable Crate",
+   "40,000 XP",
+   "1 Run Saver",
+   "5,000 Sprite Dust",
+   "2 Sprite Locator"
+  ],
+  "ends": "2027-03-04"
+ }
+}

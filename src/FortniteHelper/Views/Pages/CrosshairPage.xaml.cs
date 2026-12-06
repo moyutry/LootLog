@@ -28,37 +28,7 @@ public partial class CrosshairPage : UserControl, IDisposable
         BuildPresets();
         BuildSceneButtons();
         Cs.PropertyChanged += OnCrosshairSettings;
-        AppServices.Updates.PropertyChanged += OnUpdates;
         SelectActive();
-        UpdateUpdates();
-    }
-
-    void OnUpdates(object? s, System.ComponentModel.PropertyChangedEventArgs e) => Dispatcher.BeginInvoke(UpdateUpdates);
-
-    void UpdateUpdates()
-    {
-        var u = AppServices.Updates;
-        UpdateText.Text = u.StatusText;
-        UpdateBtn.Visibility = u.Available ? Visibility.Visible : Visibility.Collapsed;
-        UpdateBtn.IsEnabled = u.State is not (UpdateState.Checking or UpdateState.Downloading);
-        UpdateBtn.Content = u.State switch
-        {
-            UpdateState.Ready => "Restart & update",
-            UpdateState.Failed => "Try again",
-            _ => "Check for updates",
-        };
-    }
-
-    async void Update_Click(object sender, RoutedEventArgs e)
-    {
-        var u = AppServices.Updates;
-        if (u.State == UpdateState.Ready)
-        {
-            u.InstallNow(showWindow: true);
-            return;
-        }
-        await u.CheckAsync(userAsked: true);
-        if (u.State == UpdateState.UpToDate) AppServices.ShowToast("You have the newest version");
     }
 
     void OnCrosshairSettings(object? s, System.ComponentModel.PropertyChangedEventArgs e)
@@ -235,6 +205,5 @@ public partial class CrosshairPage : UserControl, IDisposable
     public void Dispose()
     {
         Cs.PropertyChanged -= OnCrosshairSettings;
-        AppServices.Updates.PropertyChanged -= OnUpdates;
     }
 }

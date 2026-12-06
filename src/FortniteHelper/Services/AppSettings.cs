@@ -13,8 +13,27 @@ public sealed class AppSettings : ObservableObject
     public GeneralSettings General { get; set; } = new();
     public CrosshairSettings Crosshair { get; set; } = new();
     public HotkeySettings Hotkeys { get; set; } = new();
+    public SpriteSettings Sprites { get; set; } = new();
 
-    public IEnumerable<ObservableObject> Sections() => [General, Crosshair, Hotkeys];
+    public IEnumerable<ObservableObject> Sections() => [General, Crosshair, Hotkeys, Sprites];
+}
+
+/// <summary>The Sprite tracker. The collection itself (what you have / mastered) is in collection.json.</summary>
+public sealed class SpriteSettings : ObservableObject
+{
+    bool _dropAlerts = true;
+    string _page = "sprites", _view = "season", _season = "";
+
+    /// <summary>A tray notification when new Sprites come into the game.</summary>
+    public bool DropAlerts { get => _dropAlerts; set => Set(ref _dropAlerts, value); }
+    /// <summary>The last calendar drop the player was told about.</summary>
+    public DateTimeOffset? LastAlert { get; set; }
+    /// <summary>Main window tab: "sprites" or "crosshair".</summary>
+    public string Page { get => _page; set => Set(ref _page, value); }
+    /// <summary>Sprites tab view: "season", "calendar" or "all".</summary>
+    public string View { get => _view; set => Set(ref _view, value); }
+    /// <summary>Season picked in "All Sprites".</summary>
+    public string Season { get => _season; set => Set(ref _season, value); }
 }
 
 public sealed class GeneralSettings : ObservableObject
