@@ -26,8 +26,8 @@
 
 ## Sprites
 
-- ✨ **This season's Sprites, with pictures.** Just what matters now: the new Sprites (Nox, Specks, Stitchup, Fixem, Burdie, Maddival, Durrry, Cammo, Dirk and Fin), the ones that came back from the vault, and the ones coming back later. Every variant (Gold, Gummy, Galaxy, Gem, Holofoil, Infinite...) included.
-- 👆 **One click to mark.** Click once = you have it. Click again = mastered 👑. Right-click to mark all variants at once.
+- ✨ **Every Sprite in the game right now, with pictures.** All together in one place, every variant (Gold, Gummy, Galaxy, Gem, Holofoil, Infinite...) included. As cards, or as a list with each Sprite's variants side by side.
+- 👆 **One click to mark.** Click once = you have it. Click again = mastered 👑. Each variant on its own, or right-click to mark all of a Sprite's variants at once.
 - 📅 **What's in the game now, and what's next.** The release calendar in your time zone with a countdown, what's coming back and when, and what's leaving. Unrevealed Sprites show as "?" until their day.
 - 🏆 **Mastery track.** How many you've collected and mastered this season, and which reward your next mastered Sprite earns.
 - 🔔 **Drop alerts.** A small Windows notification when new Sprites come into the game.

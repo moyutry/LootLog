@@ -12,8 +12,8 @@ using FortniteHelper.Views.Controls;
 namespace FortniteHelper.Views.Pages;
 
 /// <summary>
-/// The Sprite tracker: this season (what's in the game, what's coming back), the release calendar, and every
-/// Sprite ever. One click marks a Sprite as owned, a second click as mastered.
+/// The Sprite tracker: every Sprite that is in Fortnite right now, all together (as cards, or as a list with
+/// each Sprite's variants side by side), and the release calendar. One click = you have it, two = mastered.
 /// </summary>
 public partial class SpritesPage : UserControl, IDisposable
 {
@@ -21,9 +21,9 @@ public partial class SpritesPage : UserControl, IDisposable
     static readonly string[] RarityRank = ["mythic", "legendary", "epic", "rare", "uncommon"];
 
     readonly DispatcherTimer _searchDelay = new() { Interval = TimeSpan.FromMilliseconds(180) };
-    readonly List<(SectionRow? header, List<SpriteVm> items)> _groups = [];
     List<SpriteVm> _all = [];
-    string _view = "season", _filter = "all", _search = "";
+    List<SpeciesRowVm> _species = [];
+    string _view = "now", _layout = "grid", _filter = "all", _search = "";
     int _columns;
     bool _ready;
     DateTimeOffset _builtAt;
@@ -35,7 +35,8 @@ public partial class SpritesPage : UserControl, IDisposable
     public SpritesPage()
     {
         InitializeComponent();
-        _view = Prefs.View == "calendar" ? "calendar" : "season";
+        _view = Prefs.View == "calendar" ? "calendar" : "now";
+        _layout = Prefs.Layout == "list" ? "list" : "grid";
         _searchDelay.Tick += (_, _) => { _searchDelay.Stop(); Relayout(force: true); };
         Svc.CollectionChanged += OnCollectionChanged;
         Svc.DataChanged += OnDataChanged;
@@ -44,7 +45,8 @@ public partial class SpritesPage : UserControl, IDisposable
         Loaded += (_, _) =>
         {
             if (_ready) return;
-            (_view == "calendar" ? ViewCalendar : ViewSeason).IsChecked = true; // not ready yet: no build
+            (_view == "calendar" ? ViewCalendar : ViewNow).IsChecked = true; // not ready yet: no build
+            (_layout == "list" ? LayoutList : LayoutGrid).IsChecked = true;
             _ready = true;
             BuildAll();
         };
@@ -108,9 +110,11 @@ public partial class SpritesPage : UserControl, IDisposable
 
     void UpdateCounts()
     {
-        var roster = Cat.SeasonRosterAt(DateTimeOffset.UtcNow);
-        var (have, mastered) = Svc.Count(roster);
-        int total = roster.Count;
+        // The counters match the page: the Sprites in the game now
+        var now = DateTimeOffset.UtcNow;
+        var inGame = Cat.InGameAt(now);
+        var (have, mastered) = Svc.Count(inGame);
+        int total = inGame.Count;
         HaveNum.Text = have.ToString(En);
         HaveOf.Text = $"  / {total}";
         HaveBar.Value = total == 0 ? 0 : (double)have / total;
@@ -118,7 +122,8 @@ public partial class SpritesPage : UserControl, IDisposable
         MasterOf.Text = $"  / {total}";
         MasterBar.Value = total == 0 ? 0 : (double)mastered / total;
 
-        int next = mastered + 1;
+        // The reward track counts everything mastered this season (also Sprites that already left)
+        int next = Svc.Count(Cat.SeasonRosterAt(now)).mastered + 1;
         int rewards = Cat.Data.Mastery?.Total ?? 0;
         if (rewards > 0 && next > rewards)
         {
@@ -167,60 +172,27 @@ public partial class SpritesPage : UserControl, IDisposable
         CardsView.Visibility = calendar ? Visibility.Collapsed : Visibility.Visible;
         FilterBar.Visibility = calendar ? Visibility.Hidden : Visibility.Visible;
         if (calendar) { BuildCalendar(now); return; }
-        BuildSeason(now);
+        BuildNow(now);
         UpdateFilterLabels();
         Relayout(force: true);
     }
 
     /// <summary>
-    /// This season's Sprites, and only those: the new ones, the ones that came back from earlier seasons,
-    /// and the ones still coming back (with dates). Older seasons don't show at all.
+    /// Every Sprite (and variant) that is in Fortnite right now, all together. No groups: new or returned
+    /// doesn't matter. The only note is when one is about to leave.
     /// </summary>
-    void BuildSeason(DateTimeOffset now)
+    void BuildNow(DateTimeOffset now)
     {
-        _groups.Clear();
-        var inGame = Cat.InGameAt(now);
-        var roster = Cat.SeasonRosterAt(now);
         var leaving = Cat.Leaving(now);
-        var coming = Cat.ComingBack(now);
-        var current = Cat.Data.Current;
-        bool IsNew(SpriteInfo s) => Cat.SpeciesOf(s)?.Season == current;
-
-        SpriteVm Status(SpriteInfo s) =>
-            inGame.Contains(s.Id)
-                ? leaving.TryGetValue(s.Species, out var l) ? Vm(s, $"Leaves {Short(l)}", NoteKind.Leaving) : Vm(s, "In the game", NoteKind.InGame)
-            : coming.TryGetValue(s.Species, out var c) ? Vm(s, $"Back {Short(c)}", NoteKind.Soon)
-            : roster.Contains(s.Id) ? Vm(s, "Left the game", NoteKind.Vaulted)
-            : Vm(s, "Coming soon", NoteKind.Soon);
-
-        // 1. New this season (all of them, also any revealed but not out yet)
-        var fresh = Order(Cat.Data.Sprites.Where(IsNew), _ => 0).Select(Status).ToList();
-        if (fresh.Count > 0)
-            _groups.Add((new SectionRow("NEW THIS SEASON", Cat.CurrentSeason?.Name ?? "", "", SpritePalette.Solid("#FFD23F")), fresh));
-
-        // 2. Came back this season: in the game now first, then the ones that already left again
-        var back = Order(roster.Select(id => Cat.SpriteById[id]).Where(s => !IsNew(s)), s => inGame.Contains(s.Id) ? 0 : 1)
-            .Select(Status).ToList();
-        if (back.Count > 0)
-            _groups.Add((new SectionRow("BACK THIS SEASON", "Returned from the vault", "", SpritePalette.Solid("#3DDC84")), back));
-
-        // 3. Still coming back this season, soonest first
-        var soon = coming.Where(kv => Cat.SpeciesById.TryGetValue(kv.Key, out var sp) && sp.Season != current)
-            .OrderBy(kv => kv.Value)
-            .SelectMany(kv => Order(Cat.VariantsOf(kv.Key).Where(s => !roster.Contains(s.Id)), _ => 0).Select(Status))
-            .ToList();
-        if (soon.Count > 0)
-            _groups.Add((new SectionRow("COMING BACK", "Returning later this season", "", SpritePalette.Solid("#2CE6FF")), soon));
-
-        _all = _groups.SelectMany(g => g.items).ToList();
-    }
-
-    IEnumerable<SpriteInfo> Order(IEnumerable<SpriteInfo> sprites, Func<SpriteInfo, int> group)
-    {
         var variantOrder = Cat.Data.Variants.Select(v => v.Id).ToList();
-        return sprites.OrderBy(group)
-            .ThenBy(s => Cat.SpeciesOf(s)?.Dex ?? 999)
-            .ThenBy(s => variantOrder.IndexOf(s.Variant) is var i && i < 0 ? 99 : i);
+        _all = Cat.InGameAt(now).Select(id => Cat.SpriteById[id])
+            .OrderBy(s => Cat.SpeciesOf(s)?.Dex ?? 999).ThenBy(s => s.Species)
+            .ThenBy(s => variantOrder.IndexOf(s.Variant) is var i && i < 0 ? 99 : i)
+            .Select(s => leaving.TryGetValue(s.Species, out var l) ? Vm(s, $"Leaves {Short(l)}", NoteKind.Leaving) : Vm(s, "", NoteKind.None))
+            .ToList();
+        _species = _all.GroupBy(v => v.Info.Species)
+            .Select(g => new SpeciesRowVm(g.FirstOrDefault(v => !v.IsVariant) ?? g.First(), g.ToList()))
+            .ToList();
     }
 
     SpriteVm Vm(SpriteInfo s, string note, NoteKind kind) => new(s, Cat, Svc.Get(s.Id), note, kind);
@@ -247,21 +219,25 @@ public partial class SpritesPage : UserControl, IDisposable
     void Relayout(bool force = false)
     {
         if (!_ready || _view == "calendar") return;
-        double width = Rows.ActualWidth - 6 - 12; // scrollbar gutter
-        if (width <= 0) return;
-        int cols = Math.Max(2, (int)((width + 12) / (150 + 12)));
-        if (!force && cols == _columns) return;
-        _columns = cols;
-
         var rows = new List<object>();
-        int shown = 0;
-        foreach (var (header, items) in _groups)
+        int shown;
+        if (_layout == "list")
         {
-            var visible = items.Where(Matches).ToList();
-            if (visible.Count == 0) continue;
-            shown += visible.Count;
-            if (header is not null)
-                rows.Add(new SectionRow(header.Title, header.Sub, $"{visible.Count}", header.Accent));
+            if (!force) return; // rows wrap by themselves
+            // A Sprite shows if any of its variants passes the filter; the row always has all its variants
+            rows.AddRange(_species.Where(r => r.Variants.Any(Matches)));
+            shown = rows.Count;
+            _columns = 0;
+        }
+        else
+        {
+            double width = Rows.ActualWidth - 6 - 12; // scrollbar gutter
+            if (width <= 0) return;
+            int cols = Math.Max(2, (int)((width + 12) / (150 + 12)));
+            if (!force && cols == _columns) return;
+            _columns = cols;
+            var visible = _all.Where(Matches).ToList();
+            shown = visible.Count;
             for (int i = 0; i < visible.Count; i += cols)
                 rows.Add(new CardRow(visible.Skip(i).Take(cols).ToList(), cols));
         }
@@ -453,6 +429,30 @@ public partial class SpritesPage : UserControl, IDisposable
         if (_ready) BuildView(DateTimeOffset.UtcNow);
     }
 
+    void Layout_Checked(object sender, RoutedEventArgs e)
+    {
+        if (sender is not RadioButton { Tag: string layout }) return;
+        _layout = layout;
+        Prefs.Layout = layout;
+        HintLead.Text = layout == "list" ? "Click each variant:" : "Click a Sprite:";
+        HintTail.Text = layout == "list" ? ". Right-click a Sprite to mark all its variants." : ". Right-click for more.";
+        Relayout(force: true);
+    }
+
+    /// <summary>Right-click on a Sprite's name in the list: the menu for it and all its variants.</summary>
+    void Row_RightClick(object sender, MouseButtonEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not SpeciesRowVm row) return;
+        e.Handled = true;
+        var ids = row.Variants.Select(v => v.Id).ToList();
+        var menu = new QuickMenu();
+        menu.Separator($"ALL {ids.Count} {row.Name.ToUpperInvariant()} VARIANTS");
+        menu.Add("I have them all", "IconCheck", "#3DDC84", () => SetSpecies(ids, SpriteState.Have));
+        menu.Add("All mastered", "IconCrown", "#FFD23F", () => SetSpecies(ids, SpriteState.Mastered));
+        menu.Add("All missing", "IconClose", "#FF8FA3", () => SetSpecies(ids, SpriteState.Missing));
+        menu.Show((UIElement)sender);
+    }
+
     void Filter_Checked(object sender, RoutedEventArgs e)
     {
         if (sender is not RadioButton { Tag: string f }) return;
@@ -471,27 +471,13 @@ public partial class SpritesPage : UserControl, IDisposable
     /// <summary>Used by the screenshot tool.</summary>
     public void ShowView(string view)
     {
-        (view == "calendar" ? ViewCalendar : ViewSeason).IsChecked = true;
+        (view == "calendar" ? ViewCalendar : ViewNow).IsChecked = true;
     }
 
-    /// <summary>Used by the screenshot tool: scrolls so a section heading is near the top.</summary>
-    public void ScrollToSection(string title)
+    /// <summary>Used by the screenshot tool: "grid" or "list".</summary>
+    public void ShowLayout(string layout)
     {
-        if (Rows.ItemsSource is not List<object> rows) return;
-        int i = rows.FindIndex(r => r is SectionRow s && s.Title == title);
-        if (i < 0) return;
-        var panel = FindChildren<VirtualizingStackPanel>(Rows).FirstOrDefault();
-        panel?.BringIndexIntoViewPublic(Math.Min(i + 2, rows.Count - 1));
-    }
-
-    static IEnumerable<T> FindChildren<T>(DependencyObject root) where T : DependencyObject
-    {
-        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-        {
-            var child = VisualTreeHelper.GetChild(root, i);
-            if (child is T t) yield return t;
-            foreach (var deeper in FindChildren<T>(child)) yield return deeper;
-        }
+        (layout == "list" ? LayoutList : LayoutGrid).IsChecked = true;
     }
 
     public void Dispose()

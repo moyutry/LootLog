@@ -15,7 +15,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>LootLog</Product>
     <AssemblyTitle>LootLog - Sprite tracker and crosshair for Fortnite</AssemblyTitle>
-    <Version>5.0.1</Version>
+    <Version>5.1.0</Version>
     <StartupObject>FortniteHelper.Program</StartupObject>
     <Company>LootLog</Company>
     <Copyright>LootLog contributors</Copyright>

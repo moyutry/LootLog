@@ -126,8 +126,11 @@ public sealed class SpriteVm : ObservableObject
     public Brush RarityBrush => SpritePalette.Rarity(Info.Rarity);
     public bool IsVariant => !Info.IsBase;
     public string VariantTag => IsVariant ? (Variant?.Name ?? Info.Variant).ToUpperInvariant() : "";
+    /// <summary>The variant's name under its picture in the list ("Normal", "Gold", "Gummy"...).</summary>
+    public string ChipName => IsVariant ? Variant?.Name ?? Info.Variant : "Normal";
     public Brush VariantBrush => SpritePalette.Solid(Variant?.Color ?? "#a5a1ac");
     public Brush CardBrush => SpritePalette.Card(Info.Bg);
+    public Brush FaceBrush => SpritePalette.Face(Info.Bg);
     public ImageSource? Art => SpriteArt.Get(Info.Id);
 
     /// <summary>"Back Dec 12", "Leaves Jan 8", "In the game"...</summary>
@@ -172,20 +175,45 @@ public sealed class SpriteVm : ObservableObject
 
 public enum NoteKind { None, InGame, Soon, Leaving, Vaulted }
 
+/// <summary>One row of the list: a Sprite with all its variants side by side, each one marked on its own.</summary>
+public sealed class SpeciesRowVm : ObservableObject
+{
+    public SpeciesRowVm(SpriteVm first, IReadOnlyList<SpriteVm> variants)
+    {
+        Head = first;
+        Variants = variants;
+        foreach (var v in variants)
+            v.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(SpriteVm.State)) OnPropertyChanged(nameof(Summary)); };
+    }
+
+    /// <summary>The normal look (or the first variant), for the big picture and the tooltip.</summary>
+    public SpriteVm Head { get; }
+    public IReadOnlyList<SpriteVm> Variants { get; }
+    public string Name => Head.Species?.Name ?? Head.Name;
+    public string RarityName => Head.RarityName;
+    public Brush RarityBrush => Head.RarityBrush;
+    public string Perk => Head.Perk;
+    public string Note => Head.Note;
+    public bool HasNote => Note.Length > 0;
+    public Brush CardBrush => Head.CardBrush;
+    public ImageSource? Art => Head.Art;
+
+    /// <summary>"3 / 7 · 1 mastered"</summary>
+    public string Summary
+    {
+        get
+        {
+            int have = Variants.Count(v => !v.IsMissing), mastered = Variants.Count(v => v.IsMastered);
+            return $"{have} / {Variants.Count}" + (mastered > 0 ? $"  ·  {mastered} mastered" : "");
+        }
+    }
+}
+
 /// <summary>A row of cards (the list is virtualized by rows, so only what's on screen exists).</summary>
 public sealed class CardRow(IReadOnlyList<SpriteVm> items, int columns)
 {
     public IReadOnlyList<SpriteVm> Items { get; } = items;
     public int Columns { get; } = columns;
-}
-
-/// <summary>A heading between groups of cards.</summary>
-public sealed class SectionRow(string title, string sub, string count, Brush accent)
-{
-    public string Title { get; } = title;
-    public string Sub { get; } = sub;
-    public string Count { get; } = count;
-    public Brush Accent { get; } = accent;
 }
 
 /// <summary>One round Sprite face in the calendar and the "next drop" box.</summary>

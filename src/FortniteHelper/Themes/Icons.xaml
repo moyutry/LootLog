@@ -43,5 +43,7 @@
     <Geometry x:Key="IconRoute">M5,19 A2,2 0 1 1 5,15 A2,2 0 1 1 5,19 M19,9 A2,2 0 1 1 19,5 A2,2 0 1 1 19,9 M7,17 L15,17 A3,3 0 0 0 15,11 L9,11 A3,3 0 0 1 9,5 L17,5</Geometry>
     <Geometry x:Key="IconHeart">M12,20 C6,15.5 3,12.5 3,9 A4.5,4.5 0 0 1 12,7 A4.5,4.5 0 0 1 21,9 C21,12.5 18,15.5 12,20 Z</Geometry>
     <Geometry x:Key="IconPower">M12,3 L12,11 M7,6 A8,8 0 1 0 17,6</Geometry>
+    <Geometry x:Key="IconGrid">M4,4 L10,4 L10,10 L4,10 Z M14,4 L20,4 L20,10 L14,10 Z M4,14 L10,14 L10,20 L4,20 Z M14,14 L20,14 L20,20 L14,20 Z</Geometry>
+    <Geometry x:Key="IconList">M4,6 L6,6 M9,6 L20,6 M4,12 L6,12 M9,12 L20,12 M4,18 L6,18 M9,18 L20,18</Geometry>
     <Geometry x:Key="IconDice">M4,4 L20,4 L20,20 L4,20 Z M8.5,8.5 L8.51,8.5 M15.5,8.5 L15.51,8.5 M12,12 L12.01,12 M8.5,15.5 L8.51,15.5 M15.5,15.5 L15.51,15.5</Geometry>
 </ResourceDictionary>

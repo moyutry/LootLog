@@ -172,15 +172,143 @@
                 </ItemsControl.ItemsPanel>
             </ItemsControl>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type p:SectionRow}">
-            <StackPanel Orientation="Horizontal" Margin="2,6,0,14">
-                <Border Width="4" Height="24" CornerRadius="2" Background="{Binding Accent}" Margin="0,0,12,0" VerticalAlignment="Center" />
-                <TextBlock Text="{Binding Title}" Style="{StaticResource H2}" FontSize="21" VerticalAlignment="Center" />
-                <Border CornerRadius="10" Padding="9,2,9,3" Margin="12,0,0,0" Background="#22FFFFFF" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding Count}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource Text}" />
-                </Border>
-                <TextBlock Text="{Binding Sub}" Style="{StaticResource Muted}" Margin="14,1,0,0" VerticalAlignment="Center" />
-            </StackPanel>
+
+        <!-- ============ List: one variant you can mark ============ -->
+        <DataTemplate x:Key="VariantChip" DataType="{x:Type p:SpriteVm}">
+            <Grid x:Name="Root" Width="86" Margin="0,0,6,0" Cursor="Hand" Background="Transparent" RenderTransformOrigin="0.5,0.5"
+                  MouseLeftButtonUp="Card_Click" MouseRightButtonUp="Card_RightClick"
+                  ToolTipService.InitialShowDelay="500" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="30000">
+                <Grid.RenderTransform>
+                    <ScaleTransform />
+                </Grid.RenderTransform>
+                <Grid.ToolTip>
+                    <ToolTip Content="{Binding}" ContentTemplate="{StaticResource SpriteTip}" />
+                </Grid.ToolTip>
+                <StackPanel>
+                    <Grid x:Name="Disc" Width="70" Height="70" RenderTransformOrigin="0.5,0.5">
+                        <Grid.RenderTransform>
+                            <ScaleTransform />
+                        </Grid.RenderTransform>
+                        <Ellipse x:Name="Glow" Margin="-3" Fill="#FFD23F" Opacity="0">
+                            <Ellipse.Effect>
+                                <BlurEffect Radius="10" />
+                            </Ellipse.Effect>
+                        </Ellipse>
+                        <Ellipse x:Name="Ring" Fill="{Binding FaceBrush}" Stroke="#30FFFFFF" StrokeThickness="2.5" />
+                        <Image x:Name="ArtImg" Source="{Binding Art}" Margin="5" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <Grid HorizontalAlignment="Right" VerticalAlignment="Top" Width="23" Height="23" Margin="0,-4,-4,0">
+                            <Ellipse x:Name="BadgeRing" Stroke="#8CFFFFFF" StrokeThickness="2" Fill="#99101336" />
+                            <Ellipse x:Name="BadgeFill" Fill="{StaticResource Green}" Visibility="Collapsed" />
+                            <c:Icon x:Name="BadgeIcon" Data="{StaticResource IconCheck}" Width="13" Height="13" Foreground="#0B2A14" StrokeThickness="3.2" Visibility="Collapsed" />
+                        </Grid>
+                    </Grid>
+                    <TextBlock x:Name="ChipText" Text="{Binding ChipName}" Foreground="{Binding VariantBrush}" FontSize="11.5" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,5,0,0" />
+                    <TextBlock x:Name="StateText" Text="Missing" Foreground="{StaticResource TextMuted}" FontSize="10.5" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsMissing}" Value="True">
+                    <Setter TargetName="ArtImg" Property="Opacity" Value="0.38" />
+                    <Setter TargetName="ChipText" Property="Opacity" Value="0.7" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsHave}" Value="True">
+                    <Setter TargetName="BadgeFill" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="BadgeIcon" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="BadgeRing" Property="Stroke" Value="#D0FFFFFF" />
+                    <Setter TargetName="Ring" Property="Stroke" Value="{StaticResource Green}" />
+                    <Setter TargetName="StateText" Property="Text" Value="Have it" />
+                    <Setter TargetName="StateText" Property="Foreground" Value="{StaticResource Green}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsMastered}" Value="True">
+                    <Setter TargetName="BadgeFill" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="BadgeFill" Property="Fill" Value="{StaticResource GoldGradient}" />
+                    <Setter TargetName="BadgeIcon" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="BadgeIcon" Property="Data" Value="{StaticResource IconCrown}" />
+                    <Setter TargetName="BadgeIcon" Property="Foreground" Value="#3A2600" />
+                    <Setter TargetName="BadgeIcon" Property="StrokeThickness" Value="2.4" />
+                    <Setter TargetName="BadgeRing" Property="Stroke" Value="#FFF3A6" />
+                    <Setter TargetName="Ring" Property="Stroke" Value="{StaticResource GoldGradient}" />
+                    <Setter TargetName="Ring" Property="StrokeThickness" Value="3.5" />
+                    <Setter TargetName="Glow" Property="Opacity" Value="0.45" />
+                    <Setter TargetName="StateText" Property="Text" Value="MASTERED" />
+                    <Setter TargetName="StateText" Property="Foreground" Value="{StaticResource Yellow}" />
+                    <Setter TargetName="StateText" Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+                <Trigger SourceName="Root" Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="RenderTransform.ScaleX" To="1.07" Duration="0:0:0.14" />
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="RenderTransform.ScaleY" To="1.07" Duration="0:0:0.14" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="RenderTransform.ScaleX" To="1" Duration="0:0:0.2" />
+                                <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="RenderTransform.ScaleY" To="1" Duration="0:0:0.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+                <DataTrigger Binding="{Binding Pop}" Value="True">
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Disc" Storyboard.TargetProperty="RenderTransform.ScaleX" From="1.15" To="1" Duration="0:0:0.35">
+                                    <DoubleAnimation.EasingFunction>
+                                        <BackEase EasingMode="EaseOut" Amplitude="0.5" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="Disc" Storyboard.TargetProperty="RenderTransform.ScaleY" From="1.15" To="1" Duration="0:0:0.35">
+                                    <DoubleAnimation.EasingFunction>
+                                        <BackEase EasingMode="EaseOut" Amplitude="0.5" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- ============ List: one Sprite with all its variants ============ -->
+        <DataTemplate DataType="{x:Type p:SpeciesRowVm}">
+            <Border Margin="0,0,0,10" CornerRadius="18" Background="#12FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" Padding="14,12,10,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Background="Transparent" MouseRightButtonUp="Row_RightClick" VerticalAlignment="Center"
+                          ToolTipService.InitialShowDelay="500" ToolTipService.ShowDuration="30000">
+                        <Grid.ToolTip>
+                            <ToolTip Content="{Binding Head}" ContentTemplate="{StaticResource SpriteTip}" />
+                        </Grid.ToolTip>
+                        <Border Width="80" Height="80" CornerRadius="16" Background="{Binding CardBrush}" HorizontalAlignment="Left" BorderBrush="#24FFFFFF" BorderThickness="1">
+                            <Image Source="{Binding Art}" Margin="4" RenderOptions.BitmapScalingMode="HighQuality" />
+                        </Border>
+                        <StackPanel Margin="96,0,8,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="17" Foreground="White" TextTrimming="CharacterEllipsis" />
+                            <TextBlock FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,1,0,0">
+                                <Run Text="{Binding RarityName, Mode=OneWay}" Foreground="{Binding RarityBrush, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="  ·  " Foreground="{StaticResource TextMuted}" /><Run Text="{Binding Perk, Mode=OneWay}" Foreground="{StaticResource TextDim}" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding Summary}" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource Text}" Margin="0,7,0,0" />
+                            <TextBlock Text="{Binding Note}" FontSize="11.5" Foreground="#FF8FA3" Margin="0,2,0,0"
+                                       Visibility="{Binding HasNote, Converter={StaticResource Vis}}" />
+                        </StackPanel>
+                    </Grid>
+                    <ItemsControl Grid.Column="1" ItemsSource="{Binding Variants}" ItemTemplate="{StaticResource VariantChip}" Focusable="False" VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </Grid>
+            </Border>
         </DataTemplate>
 
         <!-- ============ Calendar ============ -->
@@ -384,10 +512,16 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" Margin="-14,0,0,0">
-                <RadioButton x:Name="ViewSeason" Style="{StaticResource TabButton}" GroupName="SpriteView" Content="THIS SEASON" Checked="View_Checked" Tag="season" />
+                <RadioButton x:Name="ViewNow" Style="{StaticResource TabButton}" GroupName="SpriteView" Content="IN THE GAME NOW" Checked="View_Checked" Tag="now" />
                 <RadioButton x:Name="ViewCalendar" Style="{StaticResource TabButton}" GroupName="SpriteView" Content="RELEASE CALENDAR" Checked="View_Checked" Tag="calendar" />
             </StackPanel>
             <StackPanel x:Name="FilterBar" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <RadioButton x:Name="LayoutGrid" Style="{StaticResource Segment}" GroupName="SpriteLayout" Tag="grid" Checked="Layout_Checked" ToolTip="Cards" Padding="9,6">
+                    <c:Icon Data="{StaticResource IconGrid}" Width="16" Height="16" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                </RadioButton>
+                <RadioButton x:Name="LayoutList" Style="{StaticResource Segment}" GroupName="SpriteLayout" Tag="list" Checked="Layout_Checked" ToolTip="List: every Sprite with its variants" Padding="9,6" Margin="0,0,14,0">
+                    <c:Icon Data="{StaticResource IconList}" Width="16" Height="16" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                </RadioButton>
                 <RadioButton x:Name="FilterAll" Style="{StaticResource Segment}" GroupName="SpriteFilter" Tag="all" Checked="Filter_Checked" IsChecked="True" />
                 <RadioButton x:Name="FilterMissing" Style="{StaticResource Segment}" GroupName="SpriteFilter" Tag="missing" Checked="Filter_Checked" />
                 <RadioButton x:Name="FilterHave" Style="{StaticResource Segment}" GroupName="SpriteFilter" Tag="have" Checked="Filter_Checked" />
@@ -404,7 +538,7 @@
         <Grid Grid.Row="2">
             <DockPanel x:Name="CardsView">
                 <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Right" Margin="0,0,0,10" Style="{StaticResource Muted}" FontSize="12">
-                    <Run Text="Click a Sprite:" /> <Run Text="once = I have it" Foreground="{StaticResource Green}" FontWeight="SemiBold" /><Run Text=", twice =" /> <Run Text="mastered" Foreground="{StaticResource Yellow}" FontWeight="SemiBold" /><Run Text=". Right-click for more." />
+                    <Run x:Name="HintLead" Text="Click a Sprite:" /> <Run Text="once = I have it" Foreground="{StaticResource Green}" FontWeight="SemiBold" /><Run Text=", twice =" /> <Run Text="mastered" Foreground="{StaticResource Yellow}" FontWeight="SemiBold" /><Run x:Name="HintTail" Text=". Right-click for more." />
                 </TextBlock>
                 <Grid>
                     <ItemsControl x:Name="Rows" Focusable="False"
