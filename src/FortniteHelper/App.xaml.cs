@@ -81,7 +81,7 @@ public partial class App : Application
             _main.ShowPage("sprites");
             _main.Show();
             await Task.Delay(2500);
-            foreach (var view in new[] { "season", "calendar", "all" })
+            foreach (var view in new[] { "season", "calendar" })
             {
                 _main.Sprites.ShowView(view);
                 await Task.Delay(1200);
@@ -89,9 +89,12 @@ public partial class App : Application
             }
             _main.Sprites.ShowView("season");
             await Task.Delay(800);
-            _main.Sprites.ScrollToSection("COMING BACK");
-            await Task.Delay(800);
-            SaveSnapshot(_main, System.IO.Path.Combine(folder, "sprites-coming.png"));
+            foreach (var (section, file) in new[] { ("BACK THIS SEASON", "sprites-back.png"), ("COMING BACK", "sprites-coming.png") })
+            {
+                _main.Sprites.ScrollToSection(section);
+                await Task.Delay(800);
+                SaveSnapshot(_main, System.IO.Path.Combine(folder, file));
+            }
             _main.ShowPage("crosshair");
             await Task.Delay(1500);
             SaveSnapshot(_main, System.IO.Path.Combine(folder, "crosshair.png"));

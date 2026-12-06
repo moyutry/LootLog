@@ -22,7 +22,7 @@ public sealed class AppSettings : ObservableObject
 public sealed class SpriteSettings : ObservableObject
 {
     bool _dropAlerts = true;
-    string _page = "sprites", _view = "season", _season = "";
+    string _page = "sprites", _view = "season";
 
     /// <summary>A tray notification when new Sprites come into the game.</summary>
     public bool DropAlerts { get => _dropAlerts; set => Set(ref _dropAlerts, value); }
@@ -30,10 +30,8 @@ public sealed class SpriteSettings : ObservableObject
     public DateTimeOffset? LastAlert { get; set; }
     /// <summary>Main window tab: "sprites" or "crosshair".</summary>
     public string Page { get => _page; set => Set(ref _page, value); }
-    /// <summary>Sprites tab view: "season", "calendar" or "all".</summary>
+    /// <summary>Sprites tab view: "season" or "calendar".</summary>
     public string View { get => _view; set => Set(ref _view, value); }
-    /// <summary>Season picked in "All Sprites".</summary>
-    public string Season { get => _season; set => Set(ref _season, value); }
 }
 
 public sealed class GeneralSettings : ObservableObject

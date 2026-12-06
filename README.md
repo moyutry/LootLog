@@ -26,9 +26,9 @@
 
 ## Sprites
 
-- ✨ **Every Sprite, with pictures.** All 359 Sprites and variants (Gold, Gummy, Galaxy, Gem, Holofoil, Infinite...), including the new Infinite Season 1 Sprites: Nox, Specks, Stitchup, Fixem, Burdie, Maddival, Durrry, Cammo, Dirk and Fin.
+- ✨ **This season's Sprites, with pictures.** Just what matters now: the new Sprites (Nox, Specks, Stitchup, Fixem, Burdie, Maddival, Durrry, Cammo, Dirk and Fin), the ones that came back from the vault, and the ones coming back later. Every variant (Gold, Gummy, Galaxy, Gem, Holofoil, Infinite...) included.
 - 👆 **One click to mark.** Click once = you have it. Click again = mastered 👑. Right-click to mark all variants at once.
-- 📅 **What's in the game now, and what's next.** The release calendar in your time zone with a countdown, what's coming back from the vault and when, and what's leaving. Unrevealed Sprites show as "?" until their day.
+- 📅 **What's in the game now, and what's next.** The release calendar in your time zone with a countdown, what's coming back and when, and what's leaving. Unrevealed Sprites show as "?" until their day.
 - 🏆 **Mastery track.** How many you've collected and mastered this season, and which reward your next mastered Sprite earns.
 - 🔔 **Drop alerts.** A small Windows notification when new Sprites come into the game.
 - 🔄 **Always up to date.** When Epic adds Sprites, LootLog downloads the new list and pictures by itself. No app update needed.

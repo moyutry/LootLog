@@ -114,7 +114,6 @@ public sealed class SpriteVm : ObservableObject
         Note = note;
         NoteKind = noteKind;
         Bonus = catalog.VariantBonus(info);
-        SeasonName = catalog.Data.Seasons.FirstOrDefault(s => s.Id == Species?.Season)?.Name ?? "";
     }
 
     public SpriteInfo Info { get; }
@@ -160,8 +159,7 @@ public sealed class SpriteVm : ObservableObject
     public bool HasBonus => Bonus.Length > 0;
     public string How => Info.How ?? "";
     public bool HasHow => How.Length > 0;
-    public string SeasonName { get; }
-    public string TipSub => $"{RarityName}{(IsVariant ? $" · {Variant?.Name} variant" : "")} · {SeasonName} · #{Species?.Dex}";
+    public string TipSub => $"{RarityName}{(IsVariant ? $" · {Variant?.Name} variant" : "")}";
     public string StateHint => _state switch
     {
         SpriteState.Missing => "Click when you get it",
@@ -219,12 +217,4 @@ public sealed class CalendarStopVm
     public bool IsNow { get; init; }
     public bool IsEnd { get; init; }
     public List<CalendarPartVm> Parts { get; init; } = [];
-}
-
-/// <summary>A season chip in "All Sprites".</summary>
-public sealed class SeasonChipVm(string id, string name, string progress)
-{
-    public string Id { get; } = id;
-    public string Name { get; } = name;
-    public string Progress { get; } = progress;
 }

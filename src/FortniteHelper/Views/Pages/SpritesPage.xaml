@@ -386,7 +386,6 @@
             <StackPanel Orientation="Horizontal" Margin="-14,0,0,0">
                 <RadioButton x:Name="ViewSeason" Style="{StaticResource TabButton}" GroupName="SpriteView" Content="THIS SEASON" Checked="View_Checked" Tag="season" />
                 <RadioButton x:Name="ViewCalendar" Style="{StaticResource TabButton}" GroupName="SpriteView" Content="RELEASE CALENDAR" Checked="View_Checked" Tag="calendar" />
-                <RadioButton x:Name="ViewAll" Style="{StaticResource TabButton}" GroupName="SpriteView" Content="ALL SPRITES" Checked="View_Checked" Tag="all" />
             </StackPanel>
             <StackPanel x:Name="FilterBar" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                 <RadioButton x:Name="FilterAll" Style="{StaticResource Segment}" GroupName="SpriteFilter" Tag="all" Checked="Filter_Checked" IsChecked="True" />
@@ -404,28 +403,9 @@
         <!-- ============ Content ============ -->
         <Grid Grid.Row="2">
             <DockPanel x:Name="CardsView">
-                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center">
-                        <Run Text="Click a Sprite:" /> <Run Text="once = I have it" Foreground="{StaticResource Green}" FontWeight="SemiBold" /><Run Text=", twice =" /> <Run Text="mastered" Foreground="{StaticResource Yellow}" FontWeight="SemiBold" /><Run Text=". Right-click for more." />
-                    </TextBlock>
-                    <ItemsControl x:Name="SeasonChips" Focusable="False">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate DataType="{x:Type p:SeasonChipVm}">
-                                <RadioButton Style="{StaticResource Chip}" GroupName="SpriteSeason" Tag="{Binding Id}" Checked="Season_Checked" Margin="0,0,6,0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding Name}" />
-                                        <TextBlock Text="{Binding Progress}" Foreground="{StaticResource TextMuted}" Margin="8,0,0,0" />
-                                    </StackPanel>
-                                </RadioButton>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </DockPanel>
+                <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Right" Margin="0,0,0,10" Style="{StaticResource Muted}" FontSize="12">
+                    <Run Text="Click a Sprite:" /> <Run Text="once = I have it" Foreground="{StaticResource Green}" FontWeight="SemiBold" /><Run Text=", twice =" /> <Run Text="mastered" Foreground="{StaticResource Yellow}" FontWeight="SemiBold" /><Run Text=". Right-click for more." />
+                </TextBlock>
                 <Grid>
                     <ItemsControl x:Name="Rows" Focusable="False"
                                   VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"

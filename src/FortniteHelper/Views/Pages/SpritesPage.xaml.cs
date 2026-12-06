@@ -26,6 +26,7 @@ public partial class SpritesPage : UserControl, IDisposable
     string _view = "season", _filter = "all", _search = "";
     int _columns;
     bool _ready;
+    DateTimeOffset _builtAt;
 
     SpriteService Svc => AppServices.Sprites;
     SpriteCatalog Cat => Svc.Catalog;
@@ -34,7 +35,7 @@ public partial class SpritesPage : UserControl, IDisposable
     public SpritesPage()
     {
         InitializeComponent();
-        _view = Prefs.View is "season" or "calendar" or "all" ? Prefs.View : "season";
+        _view = Prefs.View == "calendar" ? "calendar" : "season";
         _searchDelay.Tick += (_, _) => { _searchDelay.Stop(); Relayout(force: true); };
         Svc.CollectionChanged += OnCollectionChanged;
         Svc.DataChanged += OnDataChanged;
@@ -43,7 +44,7 @@ public partial class SpritesPage : UserControl, IDisposable
         Loaded += (_, _) =>
         {
             if (_ready) return;
-            (_view switch { "calendar" => ViewCalendar, "all" => ViewAll, _ => ViewSeason }).IsChecked = true; // not ready yet: no build
+            (_view == "calendar" ? ViewCalendar : ViewSeason).IsChecked = true; // not ready yet: no build
             _ready = true;
             BuildAll();
         };
@@ -54,6 +55,7 @@ public partial class SpritesPage : UserControl, IDisposable
     void BuildAll()
     {
         var now = DateTimeOffset.UtcNow;
+        _builtAt = now;
         BuildHero(now);
         BuildDrop(now);
         BuildView(now);
@@ -164,14 +166,16 @@ public partial class SpritesPage : UserControl, IDisposable
         CalendarView.Visibility = calendar ? Visibility.Visible : Visibility.Collapsed;
         CardsView.Visibility = calendar ? Visibility.Collapsed : Visibility.Visible;
         FilterBar.Visibility = calendar ? Visibility.Hidden : Visibility.Visible;
-        SeasonChips.Visibility = _view == "all" ? Visibility.Visible : Visibility.Collapsed;
         if (calendar) { BuildCalendar(now); return; }
-        if (_view == "all") BuildAllSprites(now); else BuildSeason(now);
+        BuildSeason(now);
         UpdateFilterLabels();
         Relayout(force: true);
     }
 
-    /// <summary>This season: in the game now, coming back (with dates), and what already left.</summary>
+    /// <summary>
+    /// This season's Sprites, and only those: the new ones, the ones that came back from earlier seasons,
+    /// and the ones still coming back (with dates). Older seasons don't show at all.
+    /// </summary>
     void BuildSeason(DateTimeOffset now)
     {
         _groups.Clear();
@@ -180,59 +184,35 @@ public partial class SpritesPage : UserControl, IDisposable
         var leaving = Cat.Leaving(now);
         var coming = Cat.ComingBack(now);
         var current = Cat.Data.Current;
+        bool IsNew(SpriteInfo s) => Cat.SpeciesOf(s)?.Season == current;
 
-        // New Sprites of this season first, then the ones back from the vault
-        var nowItems = Order(inGame.Select(id => Cat.SpriteById[id]), s => Cat.SpeciesOf(s)?.Season == current ? 0 : 1)
-            .Select(s => Vm(s, leaving.TryGetValue(s.Species, out var d) ? $"Leaves {Short(d)}" : "In the game",
-                               leaving.ContainsKey(s.Species) ? NoteKind.Leaving : NoteKind.InGame))
-            .ToList();
-        _groups.Add((new SectionRow("IN THE GAME NOW", "Out in Fortnite right now", "", SpritePalette.Solid("#3DDC84")), nowItems));
+        SpriteVm Status(SpriteInfo s) =>
+            inGame.Contains(s.Id)
+                ? leaving.TryGetValue(s.Species, out var l) ? Vm(s, $"Leaves {Short(l)}", NoteKind.Leaving) : Vm(s, "In the game", NoteKind.InGame)
+            : coming.TryGetValue(s.Species, out var c) ? Vm(s, $"Back {Short(c)}", NoteKind.Soon)
+            : roster.Contains(s.Id) ? Vm(s, "Left the game", NoteKind.Vaulted)
+            : Vm(s, "Coming soon", NoteKind.Soon);
 
-        var soon = coming.OrderBy(kv => kv.Value)
-            .SelectMany(kv => Order(Cat.VariantsOf(kv.Key), _ => 0).Select(s => Vm(s, $"Back {Short(kv.Value)}", NoteKind.Soon)))
+        // 1. New this season (all of them, also any revealed but not out yet)
+        var fresh = Order(Cat.Data.Sprites.Where(IsNew), _ => 0).Select(Status).ToList();
+        if (fresh.Count > 0)
+            _groups.Add((new SectionRow("NEW THIS SEASON", Cat.CurrentSeason?.Name ?? "", "", SpritePalette.Solid("#FFD23F")), fresh));
+
+        // 2. Came back this season: in the game now first, then the ones that already left again
+        var back = Order(roster.Select(id => Cat.SpriteById[id]).Where(s => !IsNew(s)), s => inGame.Contains(s.Id) ? 0 : 1)
+            .Select(Status).ToList();
+        if (back.Count > 0)
+            _groups.Add((new SectionRow("BACK THIS SEASON", "Returned from the vault", "", SpritePalette.Solid("#3DDC84")), back));
+
+        // 3. Still coming back this season, soonest first
+        var soon = coming.Where(kv => Cat.SpeciesById.TryGetValue(kv.Key, out var sp) && sp.Season != current)
+            .OrderBy(kv => kv.Value)
+            .SelectMany(kv => Order(Cat.VariantsOf(kv.Key).Where(s => !roster.Contains(s.Id)), _ => 0).Select(Status))
             .ToList();
         if (soon.Count > 0)
-            _groups.Add((new SectionRow("COMING BACK", "From the vault: you may already have some from earlier seasons", "", SpritePalette.Solid("#2CE6FF")), soon));
-
-        var left = Order(roster.Where(id => !inGame.Contains(id)).Select(id => Cat.SpriteById[id]), _ => 0)
-            .Select(s => Vm(s, "Left the game", NoteKind.Vaulted)).ToList();
-        if (left.Count > 0)
-            _groups.Add((new SectionRow("LEFT THE GAME", "Were in the game this season", "", SpritePalette.Solid("#6E75B5")), left));
+            _groups.Add((new SectionRow("COMING BACK", "Returning later this season", "", SpritePalette.Solid("#2CE6FF")), soon));
 
         _all = _groups.SelectMany(g => g.items).ToList();
-    }
-
-    /// <summary>Every Sprite of one season (picked with the chips).</summary>
-    void BuildAllSprites(DateTimeOffset now)
-    {
-        _groups.Clear();
-        var inGame = Cat.InGameAt(now);
-        var coming = Cat.ComingBack(now);
-        var seasons = Cat.Data.Seasons;
-        if (!seasons.Any(s => s.Id == Prefs.Season)) Prefs.Season = Cat.Data.Current;
-
-        // chips with per-season progress
-        var chips = seasons.Select(s =>
-        {
-            var ids = Cat.Data.Sprites.Where(x => Cat.SpeciesOf(x)?.Season == s.Id).Select(x => x.Id).ToList();
-            var (have, _) = Svc.Count(ids);
-            return new SeasonChipVm(s.Id, s.Name, $"{have}/{ids.Count}");
-        }).ToList();
-        SeasonChips.ItemsSource = chips;
-        Dispatcher.BeginInvoke(() =>
-        {
-            foreach (var rb in FindChildren<RadioButton>(SeasonChips))
-                if ((string)rb.Tag == Prefs.Season) rb.IsChecked = true;
-        }, DispatcherPriority.Loaded);
-
-        var season = seasons.First(s => s.Id == Prefs.Season);
-        var items = Order(Cat.Data.Sprites.Where(x => Cat.SpeciesOf(x)?.Season == season.Id), _ => 0)
-            .Select(s => inGame.Contains(s.Id) ? Vm(s, "In the game", NoteKind.InGame)
-                : coming.TryGetValue(s.Species, out var d) ? Vm(s, $"Back {Short(d)}", NoteKind.Soon)
-                : Vm(s, "Vaulted", NoteKind.Vaulted))
-            .ToList();
-        _groups.Add((new SectionRow(season.Name.ToUpperInvariant(), season.Sub, "", SpritePalette.Solid("#8B5CFF")), items));
-        _all = items;
     }
 
     IEnumerable<SpriteInfo> Order(IEnumerable<SpriteInfo> sprites, Func<SpriteInfo, int> group)
@@ -449,20 +429,7 @@ public partial class SpritesPage : UserControl, IDisposable
         foreach (var vm in _all.Where(v => ids.Contains(v.Id))) { vm.State = state; vm.Refresh(); vm.Pop = false; vm.Pop = true; }
     }
 
-    void OnCollectionChanged()
-    {
-        UpdateCounts();
-        if (_view == "all")
-        {
-            // refresh the per-season progress on the chips
-            foreach (var rb in FindChildren<RadioButton>(SeasonChips))
-                if (rb.DataContext is SeasonChipVm chip && rb.Content is StackPanel sp && sp.Children[1] is TextBlock t)
-                {
-                    var ids = Cat.Data.Sprites.Where(x => Cat.SpeciesOf(x)?.Season == chip.Id).Select(x => x.Id).ToList();
-                    t.Text = $"{Svc.Count(ids).have}/{ids.Count}";
-                }
-        }
-    }
+    void OnCollectionChanged() => UpdateCounts();
 
     void OnDataChanged() => Dispatcher.BeginInvoke(() => { SpriteArt.Clear(); if (_ready) BuildAll(); });
 
@@ -471,6 +438,7 @@ public partial class SpritesPage : UserControl, IDisposable
     {
         if (!_ready) return;
         var now = DateTimeOffset.UtcNow;
+        if (Cat.Data.Calendar.Any(c => c.Date > _builtAt && c.Date <= now)) { BuildAll(); return; } // Sprites came or went
         BuildDrop(now);
         if (_view == "calendar") BuildCalendar(now);
     }
@@ -492,15 +460,6 @@ public partial class SpritesPage : UserControl, IDisposable
         Relayout(force: true);
     }
 
-    void Season_Checked(object sender, RoutedEventArgs e)
-    {
-        if (sender is not RadioButton { Tag: string id } || id == Prefs.Season && _groups.Count > 0 && _view == "all" && _all.Count > 0 && Cat.SpeciesOf(_all[0].Info)?.Season == id) return;
-        Prefs.Season = id;
-        BuildAllSprites(DateTimeOffset.UtcNow);
-        UpdateFilterLabels();
-        Relayout(force: true);
-    }
-
     void Search_Changed(object sender, TextChangedEventArgs e)
     {
         _search = SearchBox.Text.Trim();
@@ -512,7 +471,7 @@ public partial class SpritesPage : UserControl, IDisposable
     /// <summary>Used by the screenshot tool.</summary>
     public void ShowView(string view)
     {
-        (view switch { "calendar" => ViewCalendar, "all" => ViewAll, _ => ViewSeason }).IsChecked = true;
+        (view == "calendar" ? ViewCalendar : ViewSeason).IsChecked = true;
     }
 
     /// <summary>Used by the screenshot tool: scrolls so a section heading is near the top.</summary>
