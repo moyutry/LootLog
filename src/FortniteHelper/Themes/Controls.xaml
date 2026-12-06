@@ -719,4 +719,10 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <!-- Section title inside a card -->
+    <Style x:Key="CardTitle" TargetType="TextBlock" BasedOn="{StaticResource H2}">
+        <Setter Property="FontSize" Value="19" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
 </ResourceDictionary>

@@ -25,25 +25,15 @@ public sealed class SettingsService
             ImportLegacyProfiles();
             Settings.General.LegacyImported = true;
         }
-        if (Settings.Version < 3)
+        if (Settings.Version < 5)
         {
-            // v3: the chest hotkeys are gone; the two that remain start unbound and only work inside Fortnite.
-            Settings.Hotkeys.ToggleCrosshair = KeyBind.None;
-            Settings.Hotkeys.ToggleHud = KeyBind.None;
-            Settings.Version = 3;
-        }
-        if (Settings.Version < 4)
-        {
-            // v4: a bigger area around the crosshair (prompts were missed at the edges) and enough time for hold-to-search.
-            var d = Settings.Detection;
-            d.RegionWidth = 0.40;
-            d.RegionHeight = 0.50;
-            d.RegionOffsetY = 0;
-            d.ConfirmWindowMs = 3500;
-            d.CooldownMs = 700;
-            Settings.Version = 4;
-        }
-        if (Settings.Crosshair.Profiles.Count == 0)
+            // v5: crosshair-only app. "Only in Fortnite" becomes "only in a match", the new default.
+            var c = Settings.Crosshair;
+            if (c.Mode == CrosshairMode.FortniteOnly) c.Mode = CrosshairMode.InMatch;
+            if (c.LastOnMode == CrosshairMode.FortniteOnly) c.LastOnMode = CrosshairMode.InMatch;
+            Settings.Version = 5;
+            RemoveChestData();
+        }        if (Settings.Crosshair.Profiles.Count == 0)
             Settings.Crosshair.Profiles.Add(CrosshairProfile.Presets()[0].Clone("My Crosshair"));
         _ = Settings.Crosshair.Active; // clamps the index
 
@@ -88,6 +78,22 @@ public sealed class SettingsService
         catch (Exception ex) { Log.Error("Saving settings failed", ex); }
     }
 
+    /// <summary>The chest tracker (3.x) left match history, replay analyses and learned data here. 4.0 has no use for them.</summary>
+    static void RemoveChestData()
+    {
+        try
+        {
+            var dir = JsonStore.DataDir;
+            foreach (var name in new[] { "matches.json", "stats.json", "chestmap.json", "detector.json", "map.json" })
+                foreach (var file in new[] { name, name + ".bak" })
+                    if (File.Exists(Path.Combine(dir, file))) File.Delete(Path.Combine(dir, file));
+            var analysis = Path.Combine(dir, "analysis");
+            if (Directory.Exists(analysis)) Directory.Delete(analysis, recursive: true);
+            Log.Info("Removed the old chest tracker data");
+        }
+        catch (Exception ex) { Log.Warn("Old data cleanup: " + ex.Message); }
+    }
+
     /// <summary>Brings over profiles from the old Python version (%APPDATA%\ProCrosshairApp).</summary>
     void ImportLegacyProfiles()
     {
@@ -125,7 +131,7 @@ public sealed class SettingsService
                     {
                         "Off" => CrosshairMode.Off,
                         "On" => CrosshairMode.Always,
-                        _ => CrosshairMode.FortniteOnly,
+                        _ => CrosshairMode.InMatch,
                     };
                 }
             }

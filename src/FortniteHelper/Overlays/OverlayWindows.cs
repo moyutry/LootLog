@@ -1,7 +1,6 @@
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
-using System.Windows.Shapes;
 using FortniteHelper.Core;
 using FortniteHelper.Infrastructure;
 using FortniteHelper.Views.Controls;
@@ -45,7 +44,7 @@ public class OverlayWindow : Window
         set { _clickThrough = value; if (Hwnd != IntPtr.Zero) Native.MakeClickThrough(Hwnd, value); }
     }
 
-    /// <summary>Hidden from screenshots / recordings / our own OCR capture (Windows 10 2004+).</summary>
+    /// <summary>Hidden from screenshots and recordings (Windows 10 2004+).</summary>
     public bool ExcludeFromCapture
     {
         get => _excludeFromCapture;
@@ -131,38 +130,5 @@ public sealed class CrosshairOverlay : OverlayWindow
             var dpi = VisualTreeHelper.GetDpi(this);
             CrosshairRenderer.Draw(dc, Profile, CenterPx, CenterPx, 1.0 / dpi.DpiScaleX);
         }
-    }
-}
-
-/// <summary>Shows the chest-detection capture area for a few seconds (calibration aid).</summary>
-public sealed class RegionOverlay : OverlayWindow
-{
-    public RegionOverlay()
-    {
-        Title = "Detection region";
-        var rect = new Rectangle
-        {
-            Stroke = new SolidColorBrush(Color.FromRgb(0xFF, 0xD2, 0x3F)),
-            StrokeThickness = 3,
-            StrokeDashArray = [4, 3],
-            Fill = new SolidColorBrush(Color.FromArgb(28, 0xFF, 0xD2, 0x3F)),
-            RadiusX = 8,
-            RadiusY = 8,
-        };
-        var label = new System.Windows.Controls.TextBlock
-        {
-            Text = "CHEST DETECTION AREA",
-            Foreground = Brushes.White,
-            FontFamily = (FontFamily)Application.Current.FindResource("DisplayFont"),
-            FontSize = 16,
-            Margin = new Thickness(10, 6, 0, 0),
-            HorizontalAlignment = HorizontalAlignment.Left,
-            VerticalAlignment = VerticalAlignment.Top,
-        };
-        var grid = new System.Windows.Controls.Grid();
-        grid.Children.Add(rect);
-        grid.Children.Add(label);
-        Content = grid;
-        ExcludeFromCapture = true;
     }
 }

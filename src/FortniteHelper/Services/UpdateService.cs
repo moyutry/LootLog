@@ -18,7 +18,7 @@ public sealed class UpdateService : ObservableObject
     static readonly TimeSpan CheckEvery = TimeSpan.FromHours(4);
 
     readonly UpdateManager? _mgr;
-    readonly GameSession _session;
+    readonly GameMonitor _game;
     readonly Dispatcher _ui;
     readonly DispatcherTimer _timer;
     UpdateInfo? _ready;
@@ -28,9 +28,9 @@ public sealed class UpdateService : ObservableObject
     string? _newVersion;
     bool _busy, _applying;
 
-    public UpdateService(GameSession session, Dispatcher ui)
+    public UpdateService(GameMonitor game, Dispatcher ui)
     {
-        _session = session;
+        _game = game;
         _ui = ui;
         if (!AppServices.Headless)
         {
@@ -44,10 +44,7 @@ public sealed class UpdateService : ObservableObject
         _state = _mgr is null ? UpdateState.NotInstalled : UpdateState.Idle;
         _timer = new DispatcherTimer(DispatcherPriority.Background, ui) { Interval = TimeSpan.FromMinutes(10) };
         _timer.Tick += (_, _) => Tick();
-        _session.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(GameSession.IsRunning)) _ui.BeginInvoke(TryInstallQuietly);
-        };
+        _game.Changed += () => { if (!_game.IsRunning) TryInstallQuietly(); };
     }
 
     public bool Available => _mgr is not null;
@@ -91,6 +88,7 @@ public sealed class UpdateService : ObservableObject
     {
         if (_mgr is null || _busy || _ready is not null) return;
         if (!userAsked && !AppServices.Settings.General.AutoUpdate) return;
+        if (!userAsked && DateTime.UtcNow - _lastCheck < TimeSpan.FromMinutes(5)) return; // one quiet check at a time
         _busy = true;
         _lastCheck = DateTime.UtcNow;
         try
@@ -128,7 +126,7 @@ public sealed class UpdateService : ObservableObject
     /// <summary>Installs a downloaded update if nobody would notice: Fortnite closed and the window not open.</summary>
     bool TryInstallQuietly()
     {
-        if (_ready is null || _session.IsRunning || _session.InMatch || App.Current.MainWindowOpen) return false;
+        if (_ready is null || _game.IsRunning || App.Current.MainWindowOpen) return false;
         InstallNow(showWindow: false);
         return true;
     }

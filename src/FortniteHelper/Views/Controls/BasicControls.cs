@@ -183,7 +183,7 @@ public class KeyBindingBox : Button
         _listenStart = DateTime.UtcNow;
         AppServices.Hotkeys.Suspended = true;
         AppServices.Hotkeys.AnyPress += OnGlobalPress;
-        AppServices.Input.SetMouseNeeded(true);
+        AppServices.Input.SetNeeds(keyboard: true, mouse: true);
         Focus();
         Refresh();
     }
@@ -194,7 +194,7 @@ public class KeyBindingBox : Button
         _listening = false;
         AppServices.Hotkeys.Suspended = false;
         AppServices.Hotkeys.AnyPress -= OnGlobalPress;
-        AppServices.RefreshMouseNeeds();
+        AppServices.RefreshInputNeeds();
         Refresh();
     }
 

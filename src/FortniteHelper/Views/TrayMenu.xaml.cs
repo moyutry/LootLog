@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using FortniteHelper.Core;
 using FortniteHelper.Infrastructure;
 using FortniteHelper.Services;
 
@@ -24,15 +23,8 @@ public partial class TrayMenu : Window
 
     void Refresh()
     {
-        var s = AppServices.Settings;
-        Status.Text = AppServices.Session.PhaseText;
-        var st = AppServices.Stats;
-        ChestCount.Text = st.HasLiveMatch ? $"{st.MatchChests}" : $"{st.TodayChests}";
-        ChestSub.Text = st.HasLiveMatch ? $"THIS MATCH · {st.TodayChests} TODAY" : "CHESTS TODAY";
-        PirateText.Text = PirateToken.Percent(st.PirateChance);
-        CrosshairToggle.IsChecked = s.Crosshair.Mode != CrosshairMode.Off;
-        HudToggle.IsChecked = s.Hud.Enabled;
-        DetectToggle.IsChecked = s.Detection.Mode == DetectionMode.Auto;
+        Status.Text = AppServices.Game.StatusText;
+        CrosshairToggle.IsChecked = AppServices.Settings.Crosshair.Mode != CrosshairMode.Off;
     }
 
     void PositionNearCursor()
@@ -64,9 +56,6 @@ public partial class TrayMenu : Window
     }
 
     void Crosshair_Click(object s, RoutedEventArgs e) { AppServices.ToggleCrosshair(); Refresh(); }
-    void Hud_Click(object s, RoutedEventArgs e) { AppServices.Settings.Hud.Enabled = HudToggle.IsChecked == true; }
-    void Detect_Click(object s, RoutedEventArgs e) =>
-        AppServices.Settings.Detection.Mode = DetectToggle.IsChecked == true ? DetectionMode.Auto : DetectionMode.Manual;
     void Open_Click(object s, RoutedEventArgs e) { SafeClose(); App.Current.ShowMainWindow(); }
     void Quit_Click(object s, RoutedEventArgs e) { SafeClose(); App.Current.Quit(); }
 }

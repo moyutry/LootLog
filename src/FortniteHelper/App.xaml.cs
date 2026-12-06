@@ -1,4 +1,8 @@
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
 using System.Windows.Threading;
 using FortniteHelper.Infrastructure;
 using FortniteHelper.Services;
@@ -18,11 +22,11 @@ public partial class App : Application
 
     public static new App Current => (App)Application.Current;
 
-    protected override async void OnStartup(StartupEventArgs e)
+    protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
 
-        // Build aid: --render-splash <file.png> draws the installer's splash image with the app's own art, then quits.
+        // Build aid: --render-splash <file.png> draws the installer's splash image, then quits.
         int splash = Array.IndexOf(e.Args, "--render-splash");
         if (splash >= 0 && splash + 1 < e.Args.Length)
         {
@@ -31,9 +35,7 @@ public partial class App : Application
             return;
         }
 
-        // Developer aid: --snap <folder> renders every page to PNGs. It runs "headless": no single-instance lock,
-        // no overlays, no input hooks, no tray icon, no autostart changes - so it can run next to the real app,
-        // even during a match. Point LOOTLOG_DATA_DIR at a copy of the data folder.
+        // Developer aid: --snap <folder> renders the window to a PNG without overlays or input (for screenshots).
         int snap = Array.IndexOf(e.Args, "--snap");
         AppServices.Headless = snap >= 0;
 
@@ -63,141 +65,88 @@ public partial class App : Application
         AppServices.Init(Dispatcher);
         if (!AppServices.Headless) _tray = new TrayService(this);
 
-        bool minimized = e.Args.Contains("--minimized") || AppServices.Settings.General.StartMinimized || AppServices.Headless;
+        if (snap >= 0 && snap + 1 < e.Args.Length) { _ = SnapshotAsync(e.Args[snap + 1]); return; }
+
+        bool minimized = e.Args.Contains("--minimized") || AppServices.Settings.General.StartMinimized;
         if (!minimized) ShowMainWindow();
-        if (snap >= 0 && snap + 1 < e.Args.Length) _ = SnapshotPagesAsync(e.Args[snap + 1]);
-
-        try { await AppServices.StartAsync(); }
-        catch (Exception ex) { Log.Error("Startup", ex); }
-
-        // The history import streams ~100 MB of logs; give that memory back before settling in the tray.
-        System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
-        GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+        else Dispatcher.BeginInvoke(Memory.Trim, DispatcherPriority.ApplicationIdle);
     }
 
-    /// <summary>Developer aid: renders every page to PNG files (LootLog.exe --snap &lt;folder&gt;), then quits.</summary>
-    async Task SnapshotPagesAsync(string folder)
+    async Task SnapshotAsync(string folder)
     {
         try
         {
             System.IO.Directory.CreateDirectory(folder);
-            // Wait for the history import and any replay reading to finish, so the pages show real numbers.
-            await Task.Delay(3000);
-            for (int i = 0; i < 120 && (AppServices.History.IsImporting || AppServices.Analysis.Pending > 0); i++) await Task.Delay(1000);
-
-            // Off-screen and without focus, so it never interrupts whatever the user is doing.
             _main = new MainWindow { WindowStartupLocation = WindowStartupLocation.Manual, Left = -5000, Top = 0, ShowActivated = false };
-            _main.Closed += (_, _) => _main = null;
             _main.Show();
             await Task.Delay(2500);
-            if (!AppServices.Settings.General.OnboardingDone && !_main.WelcomeVisible) _main.ShowWelcome();
-            if (_main.WelcomeVisible)
-            {
-                for (int i = 0; i < _main.WelcomeSteps; i++)
-                {
-                    _main.ShowWelcomeStep(i);
-                    await Task.Delay(700);
-                    SaveSnapshot(_main, System.IO.Path.Combine(folder, $"welcome-{i + 1}.png"));
-                }
-                _main.HideWelcome(done: false);
-            }
-            foreach (var page in new[] { "home", "matches", "map", "crosshair", "settings" })
-            {
-                if (_main is null) return;
-                try { AppServices.RequestNavigate(page); }
-                catch (Exception ex) { Log.Error("Snapshot " + page, ex); continue; }
-                await Task.Delay(page is "map" or "home" ? 5000 : 2500);
-                SaveSnapshot(_main, System.IO.Path.Combine(folder, page + ".png"));
-                if (_main.CurrentPage is Views.Pages.MatchesPage mp)
-                {
-                    // The rest of the match report (map, timeline)
-                    foreach (var (offset, name) in new[] { (790.0, "matches-2"), (1700.0, "matches-3") })
-                    {
-                        mp.ScrollReportTo(offset);
-                        await Task.Delay(1500);
-                        SaveSnapshot(_main, System.IO.Path.Combine(folder, name + ".png"));
-                    }
-                }
-            }
-
-            // The in-game counter, drawn off-screen over a game-like background.
-            var view = new Overlays.HudView { DataContext = AppServices.Overlays.Hud, Margin = new Thickness(18) };
-            var stage = new System.Windows.Controls.Border
-            {
-                Background = new System.Windows.Media.LinearGradientBrush(System.Windows.Media.Color.FromRgb(0x5A, 0x9C, 0xD8), System.Windows.Media.Color.FromRgb(0x4E, 0x8A, 0x3A), 90),
-                Child = view,
-            };
-            stage.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            stage.Arrange(new Rect(stage.DesiredSize));
-            stage.UpdateLayout();
-            var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)(stage.ActualWidth * 2), (int)(stage.ActualHeight * 2), 192, 192, System.Windows.Media.PixelFormats.Pbgra32);
-            bmp.Render(stage);
-            var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
-            enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
-            using (var f = System.IO.File.Create(System.IO.Path.Combine(folder, "hud-overlay.png"))) enc.Save(f);
-            Log.Info("Snapshots saved to " + folder);
+            SaveSnapshot(_main, System.IO.Path.Combine(folder, "crosshair.png"));
+            Log.Info("Snapshot saved to " + folder);
         }
-        catch (Exception ex)
-        {
-            Log.Error("Snapshots", ex);
-        }
-        finally
-        {
-            if (AppServices.Headless) Quit();
-        }
+        catch (Exception ex) { Log.Error("Snapshot", ex); }
+        finally { Quit(); }
     }
 
-    /// <summary>The picture shown while LootLog-Setup.exe installs.</summary>
+    /// <summary>The picture shown while LootLog-Setup.exe installs: a crosshair and the name.</summary>
     void RenderSplash(string file)
     {
-        var ui = (System.Windows.Media.FontFamily)FindResource("UiFont");
-        var display = (System.Windows.Media.FontFamily)FindResource("DisplayFont");
-        var yellow = (System.Windows.Media.Brush)FindResource("Yellow");
-        var root = new System.Windows.Controls.Grid { Width = 560, Height = 320 };
-        root.Children.Add(new System.Windows.Controls.Border
+        const int W = 560, H = 320;
+        var display = (FontFamily)FindResource("DisplayFont");
+        var ui = (FontFamily)FindResource("UiFont");
+        var root = new Grid { Width = W, Height = H };
+        root.Children.Add(new Border { Background = new LinearGradientBrush(Color.FromRgb(0x2E, 0x24, 0x70), Color.FromRgb(0x10, 0x13, 0x36), 45) });
+        root.Children.Add(new Ellipse
         {
-            CornerRadius = new CornerRadius(0),
-            Background = new System.Windows.Media.LinearGradientBrush(System.Windows.Media.Color.FromRgb(0x2E, 0x24, 0x70), System.Windows.Media.Color.FromRgb(0x10, 0x13, 0x36), 45),
+            Width = 320, Height = 320, Margin = new Thickness(20, -30, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
+            Fill = new RadialGradientBrush(Color.FromArgb(0x60, 0x2C, 0xE6, 0xFF), Color.FromArgb(0, 0x2C, 0xE6, 0xFF)),
         });
-        var glow = new System.Windows.Shapes.Ellipse
+
+        // A big crosshair: four lines with a gap, an outline, a centre dot.
+        var mark = new Canvas { Width = 130, Height = 130 };
+        var green = new SolidColorBrush(Color.FromRgb(0x3D, 0xFF, 0x7A));
+        void Bar(double x, double y, double w, double h)
         {
-            Width = 340, Height = 340, Margin = new Thickness(-40, -60, 0, 0),
-            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
-            Fill = new System.Windows.Media.RadialGradientBrush(System.Windows.Media.Color.FromArgb(0x70, 0xFF, 0xD2, 0x3F), System.Windows.Media.Color.FromArgb(0, 0xFF, 0xD2, 0x3F)),
-        };
-        root.Children.Add(glow);
-        var row = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 0, 30) };
-        row.Children.Add(new System.Windows.Controls.Image { Source = (System.Windows.Media.ImageSource)FindResource("ArtChest"), Width = 130, Height = 118 });
-        var words = new System.Windows.Controls.StackPanel { Margin = new Thickness(22, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        words.Children.Add(new System.Windows.Controls.TextBlock { Text = "LOOT", FontFamily = display, FontSize = 64, Foreground = System.Windows.Media.Brushes.White, Margin = new Thickness(0, 0, 0, -22) });
-        words.Children.Add(new System.Windows.Controls.TextBlock { Text = "LOG", FontFamily = display, FontSize = 64, Foreground = yellow });
+            var outline = new Rectangle { Width = w + 6, Height = h + 6, Fill = new SolidColorBrush(Color.FromArgb(200, 0, 0, 0)), RadiusX = 2, RadiusY = 2 };
+            Canvas.SetLeft(outline, x - 3); Canvas.SetTop(outline, y - 3);
+            var bar = new Rectangle { Width = w, Height = h, Fill = green };
+            Canvas.SetLeft(bar, x); Canvas.SetTop(bar, y);
+            mark.Children.Add(outline);
+            mark.Children.Add(bar);
+        }
+        Bar(59, 8, 12, 36); Bar(59, 86, 12, 36); Bar(8, 59, 36, 12); Bar(86, 59, 36, 12); Bar(60, 60, 10, 10);
+
+        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 0, 30) };
+        row.Children.Add(mark);
+        var words = new StackPanel { Margin = new Thickness(26, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        words.Children.Add(new TextBlock { Text = "LOOT", FontFamily = display, FontSize = 64, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, -22) });
+        words.Children.Add(new TextBlock { Text = "LOG", FontFamily = display, FontSize = 64, Foreground = (Brush)FindResource("Yellow") });
         row.Children.Add(words);
         root.Children.Add(row);
-        root.Children.Add(new System.Windows.Controls.TextBlock
+        root.Children.Add(new TextBlock
         {
-            Text = "Chest tracker for Fortnite  ·  installing...", FontFamily = ui, FontSize = 15,
-            Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)),
+            Text = "Custom crosshair for Fortnite  ·  installing...", FontFamily = ui, FontSize = 15,
+            Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)),
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 34),
         });
-        root.Measure(new Size(560, 320));
-        root.Arrange(new Rect(0, 0, 560, 320));
+        root.Measure(new Size(W, H));
+        root.Arrange(new Rect(0, 0, W, H));
         root.UpdateLayout();
-        var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap(560, 320, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+        var bmp = new RenderTargetBitmap(W, H, 96, 96, PixelFormats.Pbgra32);
         bmp.Render(root);
-        var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
-        enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
+        var enc = new PngBitmapEncoder();
+        enc.Frames.Add(BitmapFrame.Create(bmp));
         using var f = System.IO.File.Create(file);
         enc.Save(f);
     }
 
     static void SaveSnapshot(Window w, string file)
     {
-        var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(w);
-        var rtb = new System.Windows.Media.Imaging.RenderTargetBitmap((int)(w.ActualWidth * dpi.DpiScaleX), (int)(w.ActualHeight * dpi.DpiScaleY),
-            96 * dpi.DpiScaleX, 96 * dpi.DpiScaleY, System.Windows.Media.PixelFormats.Pbgra32);
+        var dpi = VisualTreeHelper.GetDpi(w);
+        var rtb = new RenderTargetBitmap((int)(w.ActualWidth * dpi.DpiScaleX), (int)(w.ActualHeight * dpi.DpiScaleY),
+            96 * dpi.DpiScaleX, 96 * dpi.DpiScaleY, PixelFormats.Pbgra32);
         rtb.Render(w);
-        var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
-        enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(rtb));
+        var enc = new PngBitmapEncoder();
+        enc.Frames.Add(BitmapFrame.Create(rtb));
         using var fs = System.IO.File.Create(file);
         enc.Save(fs);
     }
@@ -205,7 +154,7 @@ public partial class App : Application
     void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         Log.Error("UI exception", e.Exception);
-        e.Handled = true; // keep the app (and the overlays) alive
+        e.Handled = true; // keep the app (and the crosshair) alive
     }
 
     public void ShowMainWindow()
@@ -216,12 +165,8 @@ public partial class App : Application
             _main.Closed += (_, _) =>
             {
                 _main = null;
-                // Free the UI memory while living in the tray.
-                Dispatcher.BeginInvoke(() =>
-                {
-                    System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
-                    GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
-                }, DispatcherPriority.ApplicationIdle);
+                // Back to the tray: give the window's memory back to Windows.
+                Dispatcher.BeginInvoke(Memory.Trim, DispatcherPriority.ApplicationIdle);
             };
             _main.Show();
         }
@@ -230,12 +175,6 @@ public partial class App : Application
         _main.Topmost = true;
         _main.Topmost = false;
         _main.Focus();
-    }
-
-    public void ShowPage(string page)
-    {
-        ShowMainWindow();
-        AppServices.RequestNavigate(page);
     }
 
     /// <summary>The window's close button: hide to the tray (or quit, if the user turned that off).</summary>
@@ -251,7 +190,7 @@ public partial class App : Application
         {
             g.SeenTrayTip = true;
             AppServices.SettingsService.QueueSave();
-            _tray?.Balloon("Still running in the background", "LootLog keeps counting chests and showing your overlays. Right-click the tray icon to quit.");
+            _tray?.Balloon("Still running in the background", "Your crosshair shows up when you're in a match. Right-click the tray icon to quit.");
         }
     }
 

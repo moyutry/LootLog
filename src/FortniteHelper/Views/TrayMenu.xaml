@@ -30,44 +30,12 @@
                 </StackPanel>
             </Grid>
 
-            <Border Style="{StaticResource InsetBorder}" Margin="0,0,0,8" Padding="10,8">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <Image Source="{StaticResource ArtChest}" Width="34" Height="30" />
-                    <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
-                        <TextBlock x:Name="ChestCount" Style="{StaticResource H2}" FontSize="22" Foreground="{StaticResource Yellow}" />
-                        <TextBlock x:Name="ChestSub" Style="{StaticResource Caps}" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" VerticalAlignment="Center" ToolTip="Chance you've found the Pirate token this season">
-                        <TextBlock x:Name="PirateText" Style="{StaticResource H2}" FontSize="16" Foreground="{StaticResource Yellow}" HorizontalAlignment="Right" />
-                        <TextBlock Text="PIRATE" Style="{StaticResource Caps}" HorizontalAlignment="Right" />
-                    </StackPanel>
-                </Grid>
-            </Border>
-
             <CheckBox x:Name="CrosshairToggle" Style="{StaticResource Switch}" Margin="8,4" Click="Crosshair_Click">
                 <StackPanel Orientation="Horizontal">
                     <c:Icon Data="{StaticResource IconCrosshair}" Width="16" Height="16" Foreground="{StaticResource Accent}" />
                     <TextBlock Text="Crosshair" Margin="10,0,0,0" Foreground="{StaticResource Text}" />
                 </StackPanel>
             </CheckBox>
-            <CheckBox x:Name="HudToggle" Style="{StaticResource Switch}" Margin="8,4" Click="Hud_Click">
-                <StackPanel Orientation="Horizontal">
-                    <c:Icon Data="{StaticResource IconLayers}" Width="16" Height="16" Foreground="{StaticResource Accent}" />
-                    <TextBlock Text="Chest HUD overlay" Margin="10,0,0,0" Foreground="{StaticResource Text}" />
-                </StackPanel>
-            </CheckBox>
-            <CheckBox x:Name="DetectToggle" Style="{StaticResource Switch}" Margin="8,4" Click="Detect_Click">
-                <StackPanel Orientation="Horizontal">
-                    <c:Icon Data="{StaticResource IconEye}" Width="16" Height="16" Foreground="{StaticResource Accent}" />
-                    <TextBlock Text="Live chest counter" Margin="10,0,0,0" Foreground="{StaticResource Text}" />
-                </StackPanel>
-            </CheckBox>
-
             <Border Height="1" Background="#20FFFFFF" Margin="4,8" />
             <Button Style="{StaticResource GhostBtn}" HorizontalContentAlignment="Left" Click="Open_Click">
                 <StackPanel Orientation="Horizontal">

@@ -20,32 +20,34 @@ public sealed class RawInputService : IDisposable
     const ushort RI_KEY_BREAK = 1;
     static readonly IntPtr HWND_MESSAGE = new(-3);
 
-    readonly Thread _thread;
+    Thread? _thread;
     readonly HashSet<int> _down = [];
-    readonly ManualResetEventSlim _ready = new();
     IntPtr _hwnd;
     WndProc? _proc;
-    bool _mouseRegistered;
-    volatile bool _wantMouse;
+    bool _keyboardRegistered, _mouseRegistered;
+    volatile bool _wantKeyboard, _wantMouse;
 
     /// <summary>Raised on the input thread. Handlers must be quick.</summary>
     public event Action<InputEvent>? Input;
 
     public bool RightButtonHeld { get; private set; }
 
-    public RawInputService(bool start = true)
+    /// <summary>
+    /// Keys and mouse buttons are only listened to while something needs them (a hotkey is set, or "hide while
+    /// aiming" is on). With nothing needed, no thread is started and Windows never sends us input at all.
+    /// </summary>
+    public void SetNeeds(bool keyboard, bool mouse)
     {
-        if (!start) { _thread = new Thread(() => { }); return; }
-        _thread = new Thread(Run) { IsBackground = true, Name = "RawInput" };
-        _thread.SetApartmentState(ApartmentState.STA);
-        _thread.Start();
-        _ready.Wait(3000);
-    }
-
-    /// <summary>Mouse buttons are only listened to when something needs them (keeps the thread idle otherwise).</summary>
-    public void SetMouseNeeded(bool needed)
-    {
-        _wantMouse = needed;
+        _wantKeyboard = keyboard;
+        _wantMouse = mouse;
+        if (_thread is null)
+        {
+            if (!keyboard && !mouse) return;
+            _thread = new Thread(Run) { IsBackground = true, Name = "RawInput" };
+            _thread.SetApartmentState(ApartmentState.STA);
+            _thread.Start();
+            return;
+        }
         if (_hwnd != IntPtr.Zero) PostMessage(_hwnd, WM_APP_MOUSE, IntPtr.Zero, IntPtr.Zero);
     }
 
@@ -59,19 +61,15 @@ public sealed class RawInputService : IDisposable
                 cbSize = (uint)Marshal.SizeOf<WNDCLASSEX>(),
                 lpfnWndProc = Marshal.GetFunctionPointerForDelegate(_proc),
                 hInstance = GetModuleHandle(null),
-                lpszClassName = "FortniteHelperRawInput",
+                lpszClassName = "LootLogRawInput",
             };
             RegisterClassEx(ref wc);
             _hwnd = CreateWindowEx(0, wc.lpszClassName, "", 0, 0, 0, 0, 0, HWND_MESSAGE, IntPtr.Zero, wc.hInstance, IntPtr.Zero);
-            Register(keyboard: true, mouse: _wantMouse);
+            Apply();
         }
         catch (Exception ex)
         {
             Log.Error("Raw input init failed", ex);
-        }
-        finally
-        {
-            _ready.Set();
         }
 
         while (GetMessage(out var msg, IntPtr.Zero, 0, 0) > 0)
@@ -81,21 +79,24 @@ public sealed class RawInputService : IDisposable
         }
     }
 
-    void Register(bool keyboard, bool mouse)
+    void Apply()
     {
         uint size = (uint)Marshal.SizeOf<RAWINPUTDEVICE>();
-        if (keyboard)
-            RegisterRawInputDevices([new RAWINPUTDEVICE { usUsagePage = 1, usUsage = 6, dwFlags = RIDEV_INPUTSINK, hwndTarget = _hwnd }], 1, size);
-        if (mouse != _mouseRegistered)
+        static RAWINPUTDEVICE Dev(ushort usage, bool on, IntPtr hwnd) => on
+            ? new RAWINPUTDEVICE { usUsagePage = 1, usUsage = usage, dwFlags = RIDEV_INPUTSINK, hwndTarget = hwnd }
+            : new RAWINPUTDEVICE { usUsagePage = 1, usUsage = usage, dwFlags = RIDEV_REMOVE, hwndTarget = IntPtr.Zero };
+        if (_wantKeyboard != _keyboardRegistered)
         {
-            var dev = mouse
-                ? new RAWINPUTDEVICE { usUsagePage = 1, usUsage = 2, dwFlags = RIDEV_INPUTSINK, hwndTarget = _hwnd }
-                : new RAWINPUTDEVICE { usUsagePage = 1, usUsage = 2, dwFlags = RIDEV_REMOVE, hwndTarget = IntPtr.Zero };
-            RegisterRawInputDevices([dev], 1, size);
-            _mouseRegistered = mouse;
+            RegisterRawInputDevices([Dev(6, _wantKeyboard, _hwnd)], 1, size);
+            _keyboardRegistered = _wantKeyboard;
+            if (!_wantKeyboard) _down.Clear();
+        }
+        if (_wantMouse != _mouseRegistered)
+        {
+            RegisterRawInputDevices([Dev(2, _wantMouse, _hwnd)], 1, size);
+            _mouseRegistered = _wantMouse;
         }
     }
-
     IntPtr WindowProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam)
     {
         if (msg == WM_INPUT)
@@ -105,7 +106,7 @@ public sealed class RawInputService : IDisposable
         }
         if (msg == WM_APP_MOUSE)
         {
-            if (_wantMouse != _mouseRegistered) Register(keyboard: false, mouse: _wantMouse);
+            Apply();
             return IntPtr.Zero;
         }
         if (msg == WM_CLOSE)

@@ -8,9 +8,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Themes/Theme.xaml" />
                 <ResourceDictionary Source="Themes/Icons.xaml" />
-                <ResourceDictionary Source="Themes/Art.xaml" />
                 <ResourceDictionary Source="Themes/Controls.xaml" />
-                <ResourceDictionary Source="Themes/Templates.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <c:BoolToVisibility x:Key="Vis" />
             <c:BoolToVisibility x:Key="InvVis" Invert="True" />
